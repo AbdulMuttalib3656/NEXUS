@@ -1,0 +1,11 @@
+.env
+.venv
+builds
+data
+demo
+artifacts
+benchmarks
+tests
+docs
+.git
+**/__pycache__

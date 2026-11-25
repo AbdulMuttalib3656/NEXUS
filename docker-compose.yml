@@ -1,0 +1,10 @@
+services:
+  nexus:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    volumes:
+      # lets NEXUS start sandbox containers for generated code
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
