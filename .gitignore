@@ -1,0 +1,55 @@
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Local project state / handoff (operational, not source-controlled documentation — see PROJECT_STATE.md itself and docs/26-decision-log.md D-016)
+PROJECT_STATE.md
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Docker
+*.pid
+
+# Database
+*.sqlite3
+pgdata/
+
+# Logs
+*.log
+logs/
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Benchmark run artifacts (not the task definitions themselves)
+benchmarks/runs/
+
+# Generated workspaces / runtime output
+builds/
+data/
+demo/repositories/
+benchmarks/repos/
+artifacts/video_frames/
+artifacts/videos/*.webm
+scratch/
