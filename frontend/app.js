@@ -1,3 +1,21 @@
+// Attach the API key to write requests. The key is asked for once and kept in localStorage.
+const _fetch = window.fetch.bind(window);
+window.fetch = async (url, opts = {}) => {
+  const method = (opts.method || "GET").toUpperCase();
+  if (method !== "GET" && String(url).startsWith("/api/")) {
+    let key = localStorage.getItem("nexus_api_key");
+    if (!key) {
+      key = prompt("Enter your NEXUS API key") || "";
+      localStorage.setItem("nexus_api_key", key);
+    }
+    opts.headers = { ...(opts.headers || {}), "X-API-Key": key };
+    const res = await _fetch(url, opts);
+    if (res.status === 401) localStorage.removeItem("nexus_api_key");
+    return res;
+  }
+  return _fetch(url, opts);
+};
+
 /**
  * NEXUS Autonomous Software Engineering Orchestrator
  * Client Application Logic (Final Product Phase 9)

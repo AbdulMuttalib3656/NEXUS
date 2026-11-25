@@ -12,7 +12,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+import os
+
 from app.api.routes import router as api_router
+from app.api.security import ApiGuardMiddleware
 
 app = FastAPI(
     title="NEXUS — Autonomous Software Engineering Platform",
@@ -20,14 +23,14 @@ app = FastAPI(
     version="0.1.0",
 )
 
-# Enable CORS for local dev / client flexibility
+# CORS: only the dashboard origin(s) by default
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=[o for o in os.getenv("NEXUS_CORS_ORIGINS", "http://127.0.0.1:8000,http://localhost:8000").split(",") if o],
+    allow_methods=["GET", "POST", "DELETE"],
+    allow_headers=["Content-Type", "X-API-Key"],
 )
+app.add_middleware(ApiGuardMiddleware)
 
 # Register API routes
 app.include_router(api_router)
