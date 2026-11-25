@@ -59,7 +59,7 @@ def _resolve_and_check(path_str: str, workspace_root: str) -> Path:
         raise FilesystemSecurityError(
             f"Path traversal rejected: '{path_str}' resolves to '{raw_resolved}' "
             f"which is outside workspace '{workspace}'"
-        )
+        ) from None
 
     # Also resolve following symlinks if the path exists, to catch symlinks
     # that point outside the workspace
@@ -71,7 +71,7 @@ def _resolve_and_check(path_str: str, workspace_root: str) -> Path:
             raise FilesystemSecurityError(
                 f"Symlink traversal rejected: '{path_str}' resolves via symlink to "
                 f"'{real_resolved}' which is outside workspace '{workspace}'"
-            )
+            ) from None
         except OSError:
             pass  # If strict resolve fails, raw_resolved check is sufficient
 

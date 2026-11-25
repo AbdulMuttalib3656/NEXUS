@@ -94,11 +94,11 @@ class BuildNewService:
             f"## Verification Criteria\n"
             + "\n".join(f"- {c}" for c in (criteria or ["All automated tests pass"]))
             + "\n\n"
-            f"## Architecture & Design\n"
-            f"- Multi-module service design with decoupled models, business logic, and API routes\n"
-            f"- Comprehensive automated test coverage (`pytest`)\n"
-            f"- Docker container deployment support\n\n"
-            f"## Running Tests\n```bash\npytest tests/\n```\n",
+            "## Architecture & Design\n"
+            "- Multi-module service design with decoupled models, business logic, and API routes\n"
+            "- Comprehensive automated test coverage (`pytest`)\n"
+            "- Docker container deployment support\n\n"
+            "## Running Tests\n```bash\npytest tests/\n```\n",
             encoding="utf-8",
         )
 
