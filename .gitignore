@@ -58,3 +58,4 @@ scratch/
 .env.example
 AGENTS.md
 benchmarks/results/
+_archive/
