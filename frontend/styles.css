@@ -849,3 +849,9 @@ h1, h2, h3 { letter-spacing: -0.01em; }
 .btn:hover { transform: none; filter: brightness(1.08); }
 ::selection { background: rgba(255, 107, 53, 0.35); }
 :focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+
+/* Lifecycle pipeline: one horizontal row that wraps on small screens */
+.state-nodes-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-bottom: 0.75rem; }
+.state-nodes-row .state-node { flex: 1 1 0; min-width: 88px; text-align: center; padding: 0.6rem 0.4rem; }
+.state-edge { color: var(--text-muted); flex: 0 0 auto; }
+.state-node.visited { border-color: var(--accent-green); color: var(--accent-green); }

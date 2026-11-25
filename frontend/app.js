@@ -420,7 +420,7 @@ function setupActiveMissionView(mission) {
 
   document.getElementById("view-mission-title").textContent = mission.title;
   document.getElementById("view-mission-id").textContent = mission.mission_id;
-  document.getElementById("view-mission-repo").textContent = mission.repository_source?.path || "Synthetic Greenfield Project";
+  document.getElementById("view-mission-repo").textContent = (mission.repository_source?.path || "").split(/[\\/]/).filter(Boolean).pop() || "New project";
 
   const modeKey = (mission.mode || '').toUpperCase();
   let modeLabel = 'EXISTING REPOSITORY';
@@ -513,15 +513,21 @@ function updateExecutionUI(data) {
   document.getElementById("view-mission-elapsed").textContent = `${data.duration_seconds || 0}s`;
 
   // Update State Machine diagram node highlights
+  const MAIN_PATH = ["PLAN", "IMPLEMENT", "TEST", "DEPLOY", "OBSERVE", "VERIFY", "RELEASE"];
+  const reached = MAIN_PATH.indexOf(currentState);
+  const finished = ["completed", "failed", "cancelled", "interrupted"].includes(data.status);
   ALL_STATES.forEach(st => {
     const node = document.getElementById(`node-${st}`);
     if (node) {
-      node.classList.remove("active", "pulse");
-      if (st === currentState) {
-        node.classList.add("active", "pulse");
-      }
+      node.classList.remove("active", "pulse", "visited");
+      const idx = MAIN_PATH.indexOf(st);
+      if (reached > -1 && idx > -1 && idx < reached) node.classList.add("visited");
+      if (st === currentState) node.classList.add("active");
+      if (st === currentState && !finished) node.classList.add("pulse");
     }
   });
+  const cancelBtn = document.getElementById("btn-cancel-mission");
+  if (cancelBtn) cancelBtn.style.display = finished ? "none" : "";
 
   // Telemetry
   const tel = data.telemetry || {};
@@ -552,7 +558,7 @@ function updateExecutionUI(data) {
             <span>${new Date((e.timestamp || Date.now() / 1000) * 1000).toLocaleTimeString()}</span>
           </div>
           <div style="font-weight: 500; color: #fff;">${escapeHtml(e.reason || 'State transition executed')}</div>
-          ${e.evidence ? `<div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-cyan); margin-top: 0.25rem;">Evidence: ${escapeHtml(JSON.stringify(e.evidence.payload || e.evidence))}</div>` : ''}
+          ${e.evidence ? `<div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-cyan); margin-top: 0.25rem; white-space: pre-wrap; max-height: 220px; overflow: auto;">${escapeHtml(formatEvidence(e.evidence.payload || e.evidence))}</div>` : ''}
         </div>
       </div>
     `).join("");
@@ -774,7 +780,7 @@ async function openReportModal() {
           <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">
             Mission ID: ${m.mission_id} | Created: ${new Date(m.created_at * 1000).toLocaleString()}
           </div>
-          ${m.repository_source?.path ? `<div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.25rem;">Project Path: <code>${escapeHtml(m.repository_source.path)}</code></div>` : ''}
+          ${m.repository_source?.path ? `<div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.25rem;">Project: <code>${escapeHtml(m.repository_source.path.split(/[\\/]/).filter(Boolean).pop())}</code></div>` : ''}
         </div>
         <span class="badge badge-${(m.current_state || 'plan').toLowerCase()}">${m.current_state}</span>
       </div>
@@ -1082,3 +1088,12 @@ function renderMissionView(data) { updateExecutionUI(data); }
 function renderTestResults(data) { updateExecutionUI(data); }
 function renderVerification(data) { updateExecutionUI(data); }
 
+
+
+// Show evidence as readable text: real newlines, one "key: value" per line.
+function formatEvidence(ev) {
+  const text = typeof ev === "string" ? ev : Object.entries(ev || {})
+    .map(([k, v]) => `${k}: ${typeof v === "string" ? v : JSON.stringify(v)}`)
+    .join("\n");
+  return text.replace(/\n/g, "\n");
+}
