@@ -363,3 +363,27 @@ def get_mission_artifact_files(
             "tree": tree,
         }
 
+
+
+# ==============================================================================
+# Publish released mission as a GitHub pull request
+# ==============================================================================
+@router.post("/missions/{mission_id}/publish")
+def publish_mission(mission_id: str, repo: str = Query(..., description="owner/name"), base: str = "main") -> dict:
+    """Open a PR with the mission's changes. Only allowed once the mission is RELEASED."""
+    from app.services.github_publisher import PublishError, publish_pull_request
+
+    record = get_mission_service().repository.get(mission_id)
+    if not record:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Mission '{mission_id}' not found")
+    if record.get("current_state") != "RELEASE":
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Only released missions can be published")
+    workspace = resolve_workspace(record)
+    if workspace is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mission workspace not available")
+    body = f"Opened by NEXUS after mission `{mission_id}` passed verification and independent evaluation."
+    try:
+        url = publish_pull_request(workspace, repo, mission_id, record.get("title") or mission_id, body, base)
+    except PublishError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+    return {"pull_request_url": url}
