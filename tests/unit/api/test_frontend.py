@@ -36,7 +36,7 @@ def test_serve_frontend_index(client):
 
     # Core product branding and structure
     assert "NEXUS" in html
-    assert "Autonomous Software Engineering Platform" in html
+    assert "Verified autonomous engineering" in html
 
     # Product areas from Phase 9 spec
     assert "Create Autonomous Engineering Mission" in html
