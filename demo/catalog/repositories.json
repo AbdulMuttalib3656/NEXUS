@@ -1,0 +1,62 @@
+{
+  "mini-api": {
+    "name": "mini-api",
+    "path": "C:\\Users\\user\\Desktop\\NEXUS\\demo\\repositories\\mini-api",
+    "relative_path": "demo/repositories/mini-api",
+    "technology": "Python + FastAPI",
+    "summary": "health endpoint, item CRUD, Pydantic validation, tests",
+    "canonical_base_commit": "ef18d64b503748e793844df260ddfec2bfc57ebe",
+    "test_command": "pytest tests",
+    "reset_procedure": "git clean -fdx && git checkout ef18d64b503748e793844df260ddfec2bfc57ebe"
+  },
+  "taskflow": {
+    "name": "taskflow",
+    "path": "C:\\Users\\user\\Desktop\\NEXUS\\demo\\repositories\\taskflow",
+    "relative_path": "demo/repositories/taskflow",
+    "technology": "Python + FastAPI + SQLite",
+    "summary": "users, projects, tasks, status, filtering, tests",
+    "canonical_base_commit": "346e8b99439c551f67c9e3f5f257331cf2023347",
+    "test_command": "pytest tests",
+    "reset_procedure": "git clean -fdx && git checkout 346e8b99439c551f67c9e3f5f257331cf2023347"
+  },
+  "analytics-pipeline": {
+    "name": "analytics-pipeline",
+    "path": "C:\\Users\\user\\Desktop\\NEXUS\\demo\\repositories\\analytics-pipeline",
+    "relative_path": "demo/repositories/analytics-pipeline",
+    "technology": "Python",
+    "summary": "CSV ingestion, validation, aggregation, reporting, tests",
+    "canonical_base_commit": "78334290642a2ecc04d06614fb12edcb85c8f24e",
+    "test_command": "pytest tests",
+    "reset_procedure": "git clean -fdx && git checkout 78334290642a2ecc04d06614fb12edcb85c8f24e"
+  },
+  "notify-service": {
+    "name": "notify-service",
+    "path": "C:\\Users\\user\\Desktop\\NEXUS\\demo\\repositories\\notify-service",
+    "relative_path": "demo/repositories/notify-service",
+    "technology": "Python + FastAPI",
+    "summary": "notification records, templates, queue, dispatch, tests",
+    "canonical_base_commit": "58c2330a54825645b0d6cddc440c0da72dc130d2",
+    "test_command": "pytest tests",
+    "reset_procedure": "git clean -fdx && git checkout 58c2330a54825645b0d6cddc440c0da72dc130d2"
+  },
+  "store-api": {
+    "name": "store-api",
+    "path": "C:\\Users\\user\\Desktop\\NEXUS\\demo\\repositories\\store-api",
+    "relative_path": "demo/repositories/store-api",
+    "technology": "Python + FastAPI",
+    "summary": "products, inventory reservations, orders, cancellation, tests",
+    "canonical_base_commit": "e57c2e1be4e3cedb97c019543da88cfd5c9c1ce3",
+    "test_command": "pytest tests",
+    "reset_procedure": "git clean -fdx && git checkout e57c2e1be4e3cedb97c019543da88cfd5c9c1ce3"
+  },
+  "opsboard": {
+    "name": "opsboard",
+    "path": "C:\\Users\\user\\Desktop\\NEXUS\\demo\\repositories\\opsboard",
+    "relative_path": "demo/repositories/opsboard",
+    "technology": "Python + FastAPI",
+    "summary": "service records, health checks, metrics, incidents, tests",
+    "canonical_base_commit": "bf32bd04dbc2e6c0a8999569b50e7275b89e2853",
+    "test_command": "pytest tests",
+    "reset_procedure": "git clean -fdx && git checkout bf32bd04dbc2e6c0a8999569b50e7275b89e2853"
+  }
+}
