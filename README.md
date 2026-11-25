@@ -33,6 +33,27 @@ mission forward on their own.
   fault injection.
 - **Web dashboard** – start missions and watch the lifecycle, files, diffs and
   final report live.
+- **Open a PR on release** – a released mission can be pushed to GitHub as a pull
+  request (`POST /api/v1/missions/{id}/publish`).
+- **Hardened API** – API key on every write, per-IP rate limiting, locked-down CORS.
+
+## Results
+
+From a 54-mission live pilot (18 tasks × 3 conditions, judged by hidden tests):
+
+| | Pass rate | Incomplete runs | False releases |
+|---|---|---|---|
+| Single agent | 66.7% | 2 | 0 |
+| Loosely coordinated agents | 22.2% | 0 | 0 |
+| **NEXUS** | **38.9%** | **0** | **0** |
+
+The state machine made the same agents 1.75× more successful than loose
+coordination, and no mission ever ended in an undefined state. A single agent still
+wins on short tasks. [docs/RESULTS.md](docs/RESULTS.md) has the details and the
+honest limitations.
+
+**Quality:** 390 tests (368 unit/security + 22 Docker integration), 78.8% line
+coverage, CI on Python 3.11 and 3.12.
 
 ## Architecture
 
@@ -44,18 +65,23 @@ frontend/  ->  app/api (FastAPI)  ->  app/services  ->  app/controller
                           app/tools  ->  app/execution (Docker)  +  app/git
 ```
 
-The full design is in [docs/](docs/). Start with
-`02-system-architecture.md` and `13-state-machine-specification.md`.
+More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Running it
 
 ```bash
-echo "GROQ_API_KEY=your-key" > .env
+printf "GROQ_API_KEY=...
+NEXUS_API_KEY=...
+DATABASE_URL=sqlite:///data/nexus.db
+" > .env
 pip install -e ".[dev]"
 uvicorn app.main:app --reload
 ```
 
 Open http://127.0.0.1:8000. Docker must be running for sandboxed execution.
+
+Write requests need the `NEXUS_API_KEY` from your `.env`. The dashboard asks for it
+once. To deploy on a server, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 Or with Docker Compose:
 
@@ -66,17 +92,16 @@ docker compose up --build
 ## Tests
 
 ```bash
-pytest tests/unit tests/security     # fast, no Docker needed (360 tests)
-pytest tests/integration tests/system  # needs Docker
+pytest tests/unit tests/security       # fast, no Docker needed (368 tests)
+pytest tests/integration               # needs Docker (22 tests)
 ```
 
-CI runs the unit and security suites on Python 3.11 and 3.12.
+CI runs both suites on every push, with a coverage report.
 
 ## Benchmarks
 
 Task definitions are in `benchmarks/tasks/`. Run `python scripts/setup_benchmark_repos.py`
-to create the fixture repos, then `python scripts/run_v2_campaign.py`. Results from
-my runs are in `benchmarks/*_results.json` and the analysis reports.
+to create the fixture repos. Raw pilot data is in `benchmarks/results/`.
 
 ## Demo
 

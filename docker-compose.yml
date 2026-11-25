@@ -7,4 +7,5 @@ services:
     volumes:
       # lets NEXUS start sandbox containers for generated code
       - /var/run/docker.sock:/var/run/docker.sock
+      - ./data:/app/data
     restart: unless-stopped
