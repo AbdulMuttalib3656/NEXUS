@@ -16,6 +16,11 @@ Every transition is decided by deterministic code using evidence (test results,
 exit codes, diffs). The LLM agents produce that evidence, but they never move the
 mission forward on their own.
 
+![A real mission released by NEXUS](docs/screenshots/mission_release.png)
+
+*A real run: the "health metadata" demo task went PLAN to RELEASE in 95 s with a live LLM.
+It used 3 LLM calls and 7,094 tokens, cost about $0.0045, and passed the hidden evaluator.*
+
 ## What it does
 
 - **Five specialist agents** – planner, coder, tester, debugger and verifier, each
@@ -52,7 +57,7 @@ coordination, and no mission ever ended in an undefined state. A single agent st
 wins on short tasks. [docs/RESULTS.md](docs/RESULTS.md) has the details and the
 honest limitations.
 
-**Quality:** 390 tests (368 unit/security + 22 Docker integration), 78.8% line
+**Quality:** 391 tests (369 unit/security + 22 Docker integration), 78.8% line
 coverage, CI on Python 3.11 and 3.12.
 
 ## Architecture
@@ -66,6 +71,14 @@ frontend/  ->  app/api (FastAPI)  ->  app/services  ->  app/controller
 ```
 
 More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Screenshots
+
+| Overview | Build new project |
+|---|---|
+| ![Overview](docs/screenshots/overview.png) | ![Build new](docs/screenshots/build_new.png) |
+| **Demo catalog** | **Evidence and acceptance criteria** |
+| ![Demo catalog](docs/screenshots/demo_catalog.png) | ![Evidence](docs/screenshots/mission_evidence.png) |
 
 ## Running it
 
@@ -92,7 +105,7 @@ docker compose up --build
 ## Tests
 
 ```bash
-pytest tests/unit tests/security       # fast, no Docker needed (368 tests)
+pytest tests/unit tests/security       # fast, no Docker needed (369 tests)
 pytest tests/integration               # needs Docker (22 tests)
 ```
 

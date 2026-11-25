@@ -33,7 +33,7 @@ What the pilot showed:
 
 | Metric | Value |
 |---|---|
-| Unit + security tests | 368 passing (CI on Python 3.11 and 3.12) |
+| Unit + security tests | 369 passing (CI on Python 3.11 and 3.12) |
 | Docker integration tests | 22 passing in CI |
 | Line coverage (`app/`) | 78.8% |
 | Application code | ~11.8k lines of Python |
