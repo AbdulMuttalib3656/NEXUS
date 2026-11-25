@@ -50,7 +50,7 @@ The full design is in [docs/](docs/). Start with
 ## Running it
 
 ```bash
-cp .env.example .env          # add your GROQ_API_KEY
+echo "GROQ_API_KEY=your-key" > .env
 pip install -e ".[dev]"
 uvicorn app.main:app --reload
 ```

@@ -53,3 +53,8 @@ benchmarks/repos/
 artifacts/video_frames/
 artifacts/videos/*.webm
 scratch/
+
+# Local-only
+.env.example
+AGENTS.md
+benchmarks/results/
