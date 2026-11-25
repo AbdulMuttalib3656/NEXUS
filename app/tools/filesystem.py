@@ -15,6 +15,8 @@ Security controls (enforced before any OS call):
 from __future__ import annotations
 
 import asyncio
+import os
+import re
 import time
 from pathlib import Path
 from typing import Any
@@ -39,6 +41,12 @@ def _resolve_and_check(path_str: str, workspace_root: str) -> Path:
     - The resolved path is outside workspace_root
     - The path contains a symlink that resolves outside workspace_root
     """
+    # Windows-style paths are never valid on POSIX hosts. Reject them so a
+    # payload like "C:\\Windows\\..." can't become a file in the workspace
+    # that later escapes when the repo is checked out on Windows.
+    if os.name != "nt" and ("\\" in path_str or re.match(r"^[A-Za-z]:", path_str)):
+        raise FilesystemSecurityError(f"Windows-style path rejected: '{path_str}'")
+
     workspace = Path(workspace_root).resolve()
     requested = Path(path_str)
 
