@@ -1,8 +1,8 @@
 """
 HTTP tool — localhost-restricted outbound HTTP calls.
 
-Source: docs/14-tool-execution-specification.md §HTTP/API client
-Security: docs/08-security-specification.md §8
+Source: docs/ARCHITECTURE.md §HTTP/API client
+Security: docs/ARCHITECTURE.md §8
 
 Security controls:
   - URL restricted to localhost/127.0.0.1/::1 by default

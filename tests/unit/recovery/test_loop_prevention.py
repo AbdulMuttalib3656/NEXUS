@@ -1,7 +1,7 @@
 """
 Unit tests for anti-loop protection via repeated-hypothesis escalation (Phase 4).
 
-Source: docs/18-failure-recovery-specification.md §11
+Source: docs/ARCHITECTURE.md §11
 "If the Debugger produces the same root-cause hypothesis twice in a row,
 the mission escalates directly to ROLLBACK regardless of remaining budget."
 """

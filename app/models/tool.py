@@ -2,7 +2,7 @@
 Core tool interface data models.
 
 Defines the shared data contracts used across all NEXUS tools.
-Source: docs/14-tool-execution-specification.md §Common Tool Interface
+Source: docs/ARCHITECTURE.md §Common Tool Interface
 """
 
 from __future__ import annotations
@@ -55,7 +55,7 @@ class ToolInput:
     """
     Input to any tool invocation.
 
-    Source: docs/14-tool-execution-specification.md
+    Source: docs/ARCHITECTURE.md
     """
 
     arguments: dict[str, Any]
@@ -70,7 +70,7 @@ class ToolOutput:
     """
     Output from any tool invocation.
 
-    Source: docs/14-tool-execution-specification.md
+    Source: docs/ARCHITECTURE.md
     """
 
     success: bool

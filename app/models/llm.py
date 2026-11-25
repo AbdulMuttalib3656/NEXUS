@@ -3,7 +3,7 @@ LLM provider abstraction (Phase 3).
 
 All agent-LLM interaction goes through LLMProvider.  No agent or controller
 code imports a provider SDK directly — this is what makes the architecture
-provider-agnostic (NFR2, docs/05-ai-specification.md §1–3).
+provider-agnostic (NFR2, docs/ARCHITECTURE.md §1–3).
 
 Secrets (GROQ_API_KEY) stay in environment variables / .env, never here.
 """
@@ -54,7 +54,7 @@ class LLMRequest:
     """
     Provider-agnostic LLM request.
 
-    Source: docs/05-ai-specification.md §2
+    Source: docs/ARCHITECTURE.md §2
     """
 
     messages: list[Message]
@@ -69,7 +69,7 @@ class LLMResponse:
     """
     Provider-agnostic LLM response.
 
-    Source: docs/05-ai-specification.md §2
+    Source: docs/ARCHITECTURE.md §2
     """
 
     content: str | None = None
@@ -85,7 +85,7 @@ class LLMProvider(Protocol):
     Provider-agnostic LLM interface.
 
     Implementations: GroqProvider (real), StubLLMProvider (tests).
-    Source: docs/05-ai-specification.md §1
+    Source: docs/ARCHITECTURE.md §1
     """
 
     async def complete(self, request: LLMRequest) -> LLMResponse:

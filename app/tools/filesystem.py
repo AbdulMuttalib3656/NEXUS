@@ -1,8 +1,8 @@
 """
 Filesystem tool — controlled read/write/list within the mission workspace.
 
-Source: docs/14-tool-execution-specification.md §filesystem
-Security: docs/08-security-specification.md §7
+Source: docs/ARCHITECTURE.md §filesystem
+Security: docs/ARCHITECTURE.md §7
 
 Security controls (enforced before any OS call):
   - All paths resolved to absolute, then checked against mission_workspace_root

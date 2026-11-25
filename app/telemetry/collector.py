@@ -1,8 +1,8 @@
 """
 Comprehensive per-mission and campaign telemetry collector.
 
-Source: Master Audit Specification §14 (TELEMETRY), docs/17-evaluation-metrics.md,
-docs/22-observability-specification.md
+Source: Master Audit Specification §14 (TELEMETRY), docs/ARCHITECTURE.md,
+docs/ARCHITECTURE.md
 """
 
 from __future__ import annotations

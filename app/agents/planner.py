@@ -6,7 +6,7 @@ Responsible for:
 - Generating an ordered, criterion-mapped implementation plan
 - Strictly read-only: prohibited from modifying code, writing files, or committing
 
-Source: docs/12-agent-contracts.md §Planner, docs/05-ai-specification.md
+Source: docs/ARCHITECTURE.md §Planner, docs/ARCHITECTURE.md
 """
 
 from __future__ import annotations

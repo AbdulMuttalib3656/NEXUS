@@ -1,7 +1,7 @@
 """
 Repository inspection tool — read-only bounded digest for Planner context.
 
-Source: docs/14-tool-execution-specification.md §Repository inspection
+Source: docs/ARCHITECTURE.md §Repository inspection
 
 Phase 1 scope: read-only foundation — file tree and key file summaries.
 Planner/agent wiring is deferred to Phase 3.

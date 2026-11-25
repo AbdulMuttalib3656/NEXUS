@@ -17,7 +17,7 @@ Crucial Architectural Rule:
 Agents propose results and produce evidence; AGENTS NEVER CALL transition().
 Only the controller transitions the state machine.
 
-Source: docs/13-state-machine-specification.md, docs/18-failure-recovery-specification.md, docs/12-agent-contracts.md
+Source: docs/ARCHITECTURE.md, docs/ARCHITECTURE.md, docs/ARCHITECTURE.md
 """
 
 from __future__ import annotations

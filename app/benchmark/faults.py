@@ -3,7 +3,7 @@ Controlled fault injection and phase-boundary failure classification.
 
 Source: Master Audit Specification §8 (CONTROLLED FAULT INJECTION),
         §9 (PHASE-BOUNDARY FAILURE DEFINITION),
-        docs/17-evaluation-metrics.md, docs/18-failure-recovery-specification.md
+        docs/ARCHITECTURE.md, docs/ARCHITECTURE.md
 """
 
 from __future__ import annotations

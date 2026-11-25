@@ -1,7 +1,7 @@
 """
 Unit tests for Git checkpoint rollback and failure escalation (Phase 4).
 
-Source: docs/23-git-workflow.md §8, §11, §12; docs/18-failure-recovery-specification.md §10
+Source: docs/ARCHITECTURE.md §8, §11, §12; docs/ARCHITECTURE.md §10
 """
 
 from pathlib import Path

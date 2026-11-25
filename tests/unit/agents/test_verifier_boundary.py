@@ -2,8 +2,8 @@
 Unit tests verifying the Verifier agent's boundary, isolation, and read-only contract (Phase 3).
 
 Cross-references:
-- docs/12-agent-contracts.md §Verifier (Audit Correction D-014)
-- docs/08-security-specification.md §Hidden Evaluator Isolation
+- docs/ARCHITECTURE.md §Verifier (Audit Correction D-014)
+- docs/ARCHITECTURE.md §Hidden Evaluator Isolation
 """
 
 import pytest

@@ -12,7 +12,7 @@ run afterward to verify Independent Evaluator divergence detection.
 Execution:
     uv run python scripts/run_v1_campaign.py
 
-Source: docs/15-benchmark-specification.md, docs/17-evaluation-metrics.md
+Source: docs/ARCHITECTURE.md, docs/ARCHITECTURE.md
 """
 
 from __future__ import annotations
@@ -131,11 +131,11 @@ def _write_metrics_report(
             "## Interpretation constraints",
             "",
             "- V1 is engineering validation of harness + Independent Evaluator wiring",
-            "  (`docs/15-benchmark-specification.md` §V1 vs V2 Scope).",
+            "  (`docs/ARCHITECTURE.md` §V1 vs V2 Scope).",
             "- A stub-driven all-pass corpus is **not** evidence that NEXUS implements",
             "  the 18 tasks correctly against real repositories.",
             "- Zero false releases on the corpus does **not** license weakening the",
-            "  Independent Evaluator (`docs/20-development-roadmap.md` Phase 5 risk).",
+            "  Independent Evaluator (`docs/ARCHITECTURE.md` Phase 5 risk).",
             "- Phase 6 (Baselines) is not authorized by this report; human acceptance",
             "  of V1 results is required first.",
             "",

@@ -1,7 +1,7 @@
 """
 Benchmark data models (Phase 5).
 
-Source: docs/15-benchmark-specification.md, docs/11-data-model.md
+Source: docs/ARCHITECTURE.md, docs/ARCHITECTURE.md
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from typing import Any
 
 
 class TaskCategory(str, Enum):
-    """The 11 canonical benchmark task categories per docs/15-benchmark-specification.md."""
+    """The 11 canonical benchmark task categories per docs/ARCHITECTURE.md."""
 
     FEATURE = "feature"
     BUGFIX = "bugfix"
@@ -69,8 +69,8 @@ class HiddenAcceptanceTests:
 
     CRITICAL SECURITY CONTRACT:
     Must NEVER be exposed to or queryable by any agent, prompt, or baseline role.
-    Source: docs/15-benchmark-specification.md §Independent Evaluation,
-            docs/08-security-specification.md §22
+    Source: docs/ARCHITECTURE.md §Independent Evaluation,
+            docs/ARCHITECTURE.md §22
     """
 
     test_files: list[str] = field(default_factory=list)
@@ -210,7 +210,7 @@ class BenchmarkEvaluation:
     """
     Authoritative evaluation output produced by the Independent Evaluator.
 
-    Source: docs/15-benchmark-specification.md §Independent Evaluation
+    Source: docs/ARCHITECTURE.md §Independent Evaluation
     """
 
     mission_id: str

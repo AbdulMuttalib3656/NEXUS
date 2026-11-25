@@ -1,8 +1,8 @@
 """
 Docker container lifecycle for isolated code execution.
 
-Source: docs/24-docker-execution-specification.md
-Security: docs/08-security-specification.md §5, §8, §17
+Source: docs/ARCHITECTURE.md
+Security: docs/ARCHITECTURE.md §5, §8, §17
 
 Design:
   - Fresh ephemeral container per invocation — never reused across phases
@@ -32,7 +32,7 @@ from app.observability.logger import get_logger
 _log = get_logger("app.execution.container")
 
 # Secrets that must NEVER be passed into any execution container
-# (docs/24-docker-execution-specification.md §Environment Variables)
+# (docs/ARCHITECTURE.md §Environment Variables)
 _FORBIDDEN_ENV_KEYS: frozenset[str] = frozenset({
     "GROQ_API_KEY",
     "DATABASE_URL",
@@ -94,7 +94,7 @@ def _sanitize_env(env_vars: dict[str, str]) -> dict[str, str]:
         raise ContainerSecurityError(
             f"Forbidden secret keys would be injected into container: {violations}. "
             "NEXUS secrets must never enter an execution container "
-            "(docs/24-docker-execution-specification.md §Environment Variables)."
+            "(docs/ARCHITECTURE.md §Environment Variables)."
         )
     return dict(env_vars)
 

@@ -1,9 +1,9 @@
 """
 Agent base layer: Agent Protocol, AgentContract, and AgentBase helper.
 
-Source: docs/12-agent-contracts.md §Common Agent Interface
-        docs/05-ai-specification.md §13 (Tool-Use Protocol)
-        docs/08-security-specification.md §3 (permission enforcement in code)
+Source: docs/ARCHITECTURE.md §Common Agent Interface
+        docs/ARCHITECTURE.md §13 (Tool-Use Protocol)
+        docs/ARCHITECTURE.md §3 (permission enforcement in code)
 
 Key architecture rule:
   Agents request tool use via structured ToolCallRequest.
@@ -36,7 +36,7 @@ class AgentContract:
     Controllers and tests use this to verify that agent behaviour
     stays within bounds without relying on prompt wording alone.
 
-    Source: docs/12-agent-contracts.md
+    Source: docs/ARCHITECTURE.md
     """
 
     role: AgentRole
@@ -50,7 +50,7 @@ class AgentContract:
     is_not_benchmark_evaluator: bool = True
 
 
-# Canonical contracts per docs/12-agent-contracts.md
+# Canonical contracts per docs/ARCHITECTURE.md
 AGENT_CONTRACTS: dict[AgentRole, AgentContract] = {
     AgentRole.PLANNER: AgentContract(
         role=AgentRole.PLANNER,
@@ -94,7 +94,7 @@ AGENT_CONTRACTS: dict[AgentRole, AgentContract] = {
 @runtime_checkable
 class Agent(Protocol):
     """
-    Common agent interface per docs/12-agent-contracts.md.
+    Common agent interface per docs/ARCHITECTURE.md.
 
     run() is the only public method.  Tool calls happen via ToolRegistry
     injected at construction — agents never import tool modules directly.

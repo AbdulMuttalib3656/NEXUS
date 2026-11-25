@@ -6,7 +6,7 @@ Responsible for:
 - REPAIR phase: authoring a repair patch, committing it, and verifying originating test
 - Prohibited from direct docker lifecycle management, arbitrary shell, and direct rollback
 
-Source: docs/12-agent-contracts.md §Debugger, docs/05-ai-specification.md
+Source: docs/ARCHITECTURE.md §Debugger, docs/ARCHITECTURE.md
 """
 
 from __future__ import annotations

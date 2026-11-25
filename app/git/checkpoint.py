@@ -1,8 +1,8 @@
 """
 Git checkpoint — create pre-mission recovery points.
 
-Source: docs/23-git-workflow.md §2–3, §9
-Security: docs/08-security-specification.md §9
+Source: docs/ARCHITECTURE.md §2–3, §9
+Security: docs/ARCHITECTURE.md §9
 
 Checkpoint is a REQUIRED, blocking precondition of mission start:
   1. Verify working tree is clean (dirty → CheckpointError, mission refuses)
@@ -72,7 +72,7 @@ def create_checkpoint(repo_path: str, mission_id: str) -> CheckpointResult:
             f"Working tree is not clean — cannot create checkpoint. "
             f"Uncommitted changes: {changed}. Untracked files: {untracked}. "
             "Commit or stash changes before starting a NEXUS mission "
-            "(docs/23-git-workflow.md §9)."
+            "(docs/ARCHITECTURE.md §9)."
         )
 
     # 2. Record starting state

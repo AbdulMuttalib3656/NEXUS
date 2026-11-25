@@ -1,7 +1,7 @@
 """
 Unit tests for terminal failure states and explainability (Phase 4).
 
-Source: docs/18-failure-recovery-specification.md §11
+Source: docs/ARCHITECTURE.md §11
 """
 
 import pytest

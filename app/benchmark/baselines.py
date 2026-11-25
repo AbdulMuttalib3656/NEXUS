@@ -9,7 +9,7 @@ Condition B (Loosely Coordinated Multi-Agent):
   via a shared scratchpad with free-form role handoffs. No central controller-enforced
   finite-state machine or evidence gating.
 
-Source: docs/16-experiment-design.md §8, docs/19-research-and-novelty.md §6 & §12.
+Source: docs/ARCHITECTURE.md §8, docs/ARCHITECTURE.md §6 & §12.
 """
 
 from __future__ import annotations

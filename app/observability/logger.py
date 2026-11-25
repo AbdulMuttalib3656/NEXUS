@@ -1,8 +1,8 @@
 """
 Structured JSON logger with secret redaction.
 
-Source: docs/22-observability-specification.md §1
-Security: docs/08-security-specification.md §19
+Source: docs/ARCHITECTURE.md §1
+Security: docs/ARCHITECTURE.md §19
 
 All log lines are structured JSON with required fields:
   timestamp, level, mission_id, correlation_id, component, message
@@ -24,7 +24,7 @@ from typing import Any
 # ------------------------------------------------------------------ #
 # Secret redaction patterns                                            #
 # Applied to ALL string values before logging, per                    #
-# docs/08-security-specification.md §19                               #
+# docs/ARCHITECTURE.md §19                               #
 # ------------------------------------------------------------------ #
 _REDACT_PATTERNS: list[re.Pattern[str]] = [
     # Bearer tokens / Authorization headers

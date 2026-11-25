@@ -3,7 +3,7 @@ Concrete Groq LLM Provider (Phase 3 / Pre-Live Implementation).
 
 All model interaction goes through LLMProvider protocol.
 Agents never call Groq SDK directly.
-Source: docs/05-ai-specification.md §1–3, Master Audit §4.
+Source: docs/ARCHITECTURE.md §1–3, Master Audit §4.
 
 Fix history (provider-layer only — benchmark protocol unchanged):
   - 429 handling: capture status+body into last_error; use rate-limit backoff; never produce "None" error.

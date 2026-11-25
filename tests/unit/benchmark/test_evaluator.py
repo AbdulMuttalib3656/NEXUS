@@ -1,8 +1,8 @@
 """
 Unit tests for IndependentEvaluator (Phase 5).
-Source: docs/15-benchmark-specification.md §Independent Evaluation,
-        docs/08-security-specification.md §22,
-        docs/17-evaluation-metrics.md §False-Release Rate
+Source: docs/ARCHITECTURE.md §Independent Evaluation,
+        docs/ARCHITECTURE.md §22,
+        docs/ARCHITECTURE.md §False-Release Rate
 """
 
 import pytest
@@ -122,7 +122,7 @@ class TestMockedEvaluation:
 class TestDivergenceDetection:
     """
     Divergence = mission reached RELEASE but hidden tests failed.
-    This is the False-Release signal defined in docs/17-evaluation-metrics.md.
+    This is the False-Release signal defined in docs/ARCHITECTURE.md.
     """
 
     def setup_method(self):

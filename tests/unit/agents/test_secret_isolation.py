@@ -3,7 +3,7 @@ Unit tests asserting secret isolation across the agent layer (Phase 3).
 
 Guarantees:
 - Agent context, requests, outputs, and evidence never expose API keys or .env secrets.
-- docs/08-security-specification.md §Secret Management
+- docs/ARCHITECTURE.md §Secret Management
 """
 
 import pytest

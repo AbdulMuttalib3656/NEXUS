@@ -1,7 +1,7 @@
 """
 Unit tests for bounded repair and recovery budget enforcement (Phase 4).
 
-Source: docs/18-failure-recovery-specification.md §9, §11
+Source: docs/ARCHITECTURE.md §9, §11
 """
 
 import pytest

@@ -1,9 +1,9 @@
 """
 Git tool — controlled version control operations within the mission repository.
 
-Source: docs/14-tool-execution-specification.md §git
-Security: docs/08-security-specification.md §9–10, §21
-Git workflow: docs/23-git-workflow.md
+Source: docs/ARCHITECTURE.md §git
+Security: docs/ARCHITECTURE.md §9–10, §21
+Git workflow: docs/ARCHITECTURE.md
 
 Security controls:
   - push / force-push / history-rewriting operations rejected at tool boundary

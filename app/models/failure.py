@@ -1,7 +1,7 @@
 """
 Failure and recovery domain models (Phase 4).
 
-Source: docs/18-failure-recovery-specification.md, docs/11-data-model.md
+Source: docs/ARCHITECTURE.md, docs/ARCHITECTURE.md
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from typing import Any
 
 class FailureCategory(str, Enum):
     """
-    Classification of failures per docs/18-failure-recovery-specification.md §2.
+    Classification of failures per docs/ARCHITECTURE.md §2.
     """
 
     IMPLEMENTATION = "implementation"  # Broken patch/code

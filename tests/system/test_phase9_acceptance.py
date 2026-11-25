@@ -9,7 +9,7 @@ Implements all 7 required acceptance scenarios per Phase 9 specification §21:
 - TEST 6: Invalid Repository (safe rejection, error reporting, zero execution)
 - TEST 7: Impossible / Unsatisfiable Task (bounded execution, honest failure, no fabricated success)
 
-Source: docs/09-testing-plan.md, Phase 9 Master Specification §21-22
+Source: docs/ARCHITECTURE.md, Phase 9 Master Specification §21-22
 """
 
 from __future__ import annotations

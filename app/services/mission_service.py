@@ -3,7 +3,7 @@
 Connects API and user requests to real repository isolation, Git checkpointing,
 LifecycleRunner state machine, specialized agents, Docker evaluator, and persistent storage.
 
-Source: docs/04-software-architecture.md, docs/07-api-specification.md
+Source: docs/ARCHITECTURE.md, docs/ARCHITECTURE.md
 """
 
 from __future__ import annotations

@@ -7,7 +7,7 @@ Responsible for:
 - Producing structured test pass/fail evidence
 - Prohibited from direct docker lifecycle manipulation or arbitrary shell commands
 
-Source: docs/12-agent-contracts.md §Tester, docs/05-ai-specification.md
+Source: docs/ARCHITECTURE.md §Tester, docs/ARCHITECTURE.md
 """
 
 from __future__ import annotations

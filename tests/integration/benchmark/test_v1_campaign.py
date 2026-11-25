@@ -1,8 +1,8 @@
 """
 V1 campaign integration tests (Phase 5).
 
-Source: docs/15-benchmark-specification.md, docs/09-testing-plan.md §13,
-        docs/17-evaluation-metrics.md §False-Release Rate
+Source: docs/ARCHITECTURE.md, docs/ARCHITECTURE.md §13,
+        docs/ARCHITECTURE.md §False-Release Rate
 """
 
 from __future__ import annotations

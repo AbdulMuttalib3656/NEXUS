@@ -1,8 +1,8 @@
 """
 Git rollback — restore mission workspace to pre-mission checkpoint.
 
-Source: docs/23-git-workflow.md §8, §11, §12
-Security: docs/08-security-specification.md §21
+Source: docs/ARCHITECTURE.md §8, §11, §12
+Security: docs/ARCHITECTURE.md §21
 
 Rollback rules:
   - Restores ONLY the mission branch to the checkpoint SHA
@@ -11,7 +11,7 @@ Rollback rules:
   - Git error during restoration → RollbackError → mission escalates to FAILED
   - Only callable by the controller (enforced in ToolRegistry.call)
 
-Implementation of docs/23-git-workflow.md §11:
+Implementation of docs/ARCHITECTURE.md §11:
   "Reset in the ROLLBACK sense means checking out the checkpoint tag's tree
    onto the mission branch (effectively git reset --hard <checkpoint> on the
    mission branch only)"
@@ -34,7 +34,7 @@ class RollbackError(Exception):
     """
     Raised when rollback itself fails.
 
-    Per docs/23-git-workflow.md §12, this is a high-severity case:
+    Per docs/ARCHITECTURE.md §12, this is a high-severity case:
     the mission escalates to FAILED with this as evidence.
     NEXUS does not attempt further Git operations on an already-erroring state.
     """
@@ -70,7 +70,7 @@ def restore_checkpoint(repo_path: str, mission_id: str) -> RollbackResult:
         raise RollbackError(
             f"Checkpoint tag does not exist for mission {mission_id}. "
             "Cannot rollback without a checkpoint "
-            "(docs/23-git-workflow.md Hard Rule)."
+            "(docs/ARCHITECTURE.md Hard Rule)."
         )
 
     try:

@@ -1,8 +1,8 @@
 """
 NEXUS Settings — centralized configuration loaded from environment variables.
 
-Source: docs/21-configuration-specification.md
-Security: docs/08-security-specification.md §11–13
+Source: docs/ARCHITECTURE.md
+Security: docs/ARCHITECTURE.md §11–13
 
 All secrets are loaded from environment variables only. No secret receives a
 real default value. At startup, missing required variables raise a
@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     All optional variables have safe defaults appropriate for development.
 
     Secret fields use pydantic SecretStr so they are never exposed in repr()
-    or str() output — satisfying docs/08-security-specification.md §12.
+    or str() output — satisfying docs/ARCHITECTURE.md §12.
     """
 
     model_config = SettingsConfigDict(
@@ -47,7 +47,7 @@ class Settings(BaseSettings):
 
     # ------------------------------------------------------------------ #
     # Docker / execution limits                                            #
-    # Source: docs/21-configuration-specification.md §Docker Configuration #
+    # Source: docs/ARCHITECTURE.md §Docker Configuration #
     # ------------------------------------------------------------------ #
     docker_host: str | None = Field(
         default=None,
@@ -78,7 +78,7 @@ class Settings(BaseSettings):
 
     # ------------------------------------------------------------------ #
     # State timeouts (seconds)                                             #
-    # Source: docs/21-configuration-specification.md §Execution Limits    #
+    # Source: docs/ARCHITECTURE.md §Execution Limits    #
     # ------------------------------------------------------------------ #
     state_timeout_plan_seconds: int = Field(default=300)
     state_timeout_implement_seconds: int = Field(default=600)

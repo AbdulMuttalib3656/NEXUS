@@ -3,7 +3,7 @@
 Stores mission state, events, telemetry, git diffs, and evaluation results on disk
 so missions survive server restarts and can be inspected historically.
 
-Source: docs/04-software-architecture.md, docs/11-data-model.md
+Source: docs/ARCHITECTURE.md, docs/ARCHITECTURE.md
 """
 
 from __future__ import annotations

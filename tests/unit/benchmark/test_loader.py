@@ -1,7 +1,7 @@
 """
 Unit tests for BenchmarkLoader (Phase 5).
-Source: docs/15-benchmark-specification.md §Task Loading,
-        docs/08-security-specification.md §22
+Source: docs/ARCHITECTURE.md §Task Loading,
+        docs/ARCHITECTURE.md §22
 """
 
 import json

@@ -7,7 +7,7 @@ Responsible for:
 - Strictly read-only: cannot modify code, write files, or create git commits
 - NOT the benchmark hidden evaluator (audit requirement D-014)
 
-Source: docs/12-agent-contracts.md §Verifier, docs/05-ai-specification.md
+Source: docs/ARCHITECTURE.md §Verifier, docs/ARCHITECTURE.md
 """
 
 from __future__ import annotations
@@ -91,7 +91,7 @@ class VerifierAgent(AgentBase):
         evidence_reviewed = data.get("evidence_reviewed", [])
         notes = data.get("notes", "")
 
-        # Deterministic verification checks on actual evidence (docs/08-security-specification.md)
+        # Deterministic verification checks on actual evidence (docs/ARCHITECTURE.md)
         has_test_pass = False
         latest_test_payload = {}
         for ev in context.prior_evidence:

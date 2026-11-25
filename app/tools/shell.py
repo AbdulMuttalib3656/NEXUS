@@ -1,8 +1,8 @@
 """
 Shell tool — allowlist-enforced command execution via Docker.
 
-Source: docs/14-tool-execution-specification.md §shell
-Security: docs/08-security-specification.md §6, §18
+Source: docs/ARCHITECTURE.md §shell
+Security: docs/ARCHITECTURE.md §6, §18
 
 CRITICAL SECURITY DESIGN:
   - The allowlist is ADDITIVE (only listed patterns may run), NOT a denylist.
@@ -12,7 +12,7 @@ CRITICAL SECURITY DESIGN:
     app/execution/container.py.
   - The shell tool itself does NOT spawn host processes directly.
 
-Allowed command patterns (V1, per docs/08-security-specification.md §6):
+Allowed command patterns (V1, per docs/ARCHITECTURE.md §6):
   - pytest [args...]
   - python -m pytest [args...]
   - python -m <allowlisted_module> [args...]

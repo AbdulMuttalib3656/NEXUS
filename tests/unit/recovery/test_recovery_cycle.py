@@ -2,7 +2,7 @@
 Unit tests for full successful recovery cycle (Phase 4).
 
 TEST failure -> DIAGNOSE -> REPAIR -> VERIFY -> RELEASE
-Source: docs/18-failure-recovery-specification.md, docs/13-state-machine-specification.md
+Source: docs/ARCHITECTURE.md, docs/ARCHITECTURE.md
 """
 
 import pytest

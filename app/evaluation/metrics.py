@@ -2,7 +2,7 @@
 Evaluation metrics engine (Phase 5).
 
 Pure functions implementing all evaluation metrics strictly from persisted records.
-Source: docs/17-evaluation-metrics.md
+Source: docs/ARCHITECTURE.md
 """
 
 from __future__ import annotations
@@ -153,7 +153,7 @@ def compute_comprehensive_metrics(
     regressions_count: int = 0,
 ) -> dict[str, Any]:
     """
-    Aggregate all primary and secondary evaluation metrics per docs/17-evaluation-metrics.md.
+    Aggregate all primary and secondary evaluation metrics per docs/ARCHITECTURE.md.
     Always includes total_missions_attempted as denominator.
     """
     failures = failures or []

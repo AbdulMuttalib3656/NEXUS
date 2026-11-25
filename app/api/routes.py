@@ -1,6 +1,6 @@
 """FastAPI REST API routes for NEXUS Phase 9 product application.
 
-Source: docs/07-api-specification.md
+Source: docs/ARCHITECTURE.md
 """
 
 from __future__ import annotations

@@ -4,7 +4,7 @@ V1 Benchmark Campaign Runner (Phase 5).
 Executes benchmark tasks under Condition C (NEXUS), invokes the Independent
 Evaluator after mission completion, and computes full metrics.
 
-Source: docs/15-benchmark-specification.md, docs/17-evaluation-metrics.md
+Source: docs/ARCHITECTURE.md, docs/ARCHITECTURE.md
 """
 
 from __future__ import annotations

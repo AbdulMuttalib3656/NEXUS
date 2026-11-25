@@ -2,7 +2,7 @@
 Agent-layer domain models (Phase 3).
 
 Defines shared data contracts for agent inputs, outputs, roles, and errors.
-Source: docs/12-agent-contracts.md, docs/05-ai-specification.md §7
+Source: docs/ARCHITECTURE.md, docs/ARCHITECTURE.md §7
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from app.models.tool import Evidence
 
 
 class AgentRole(str, Enum):
-    """The five specialist agents defined in docs/12-agent-contracts.md."""
+    """The five specialist agents defined in docs/ARCHITECTURE.md."""
 
     PLANNER = "planner"
     CODER = "coder"
@@ -32,8 +32,8 @@ class AgentContext:
     The controller assembles this from persisted mission state before
     calling the agent.  Agents are stateless — all «memory» is here.
 
-    Source: docs/12-agent-contracts.md §Common Agent Interface,
-            docs/05-ai-specification.md §5
+    Source: docs/ARCHITECTURE.md §Common Agent Interface,
+            docs/ARCHITECTURE.md §5
     """
 
     mission_id: str
@@ -56,7 +56,7 @@ class AgentOutput:
     The controller consumes AgentOutput and decides whether evidence satisfies
     the next transition gate.
 
-    Source: docs/12-agent-contracts.md §Common Agent Interface
+    Source: docs/ARCHITECTURE.md §Common Agent Interface
     """
 
     agent: AgentRole

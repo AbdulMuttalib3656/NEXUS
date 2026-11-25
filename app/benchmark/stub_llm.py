@@ -5,7 +5,7 @@ Returns structured outputs that satisfy agent schemas so the lifecycle can
 progress PLAN→IMPLEMENT→TEST→DEPLOY→OBSERVE→VERIFY→RELEASE without a live
 provider. Not a substitute for Groq-backed research runs.
 
-Source: docs/15-benchmark-specification.md (V1 engineering validation)
+Source: docs/ARCHITECTURE.md (V1 engineering validation)
 """
 
 from __future__ import annotations

@@ -7,7 +7,7 @@ Tests:
 - Injected observation failure (OBSERVE -> DIAGNOSE)
 - Injected regression failure (VERIFY -> DIAGNOSE)
 
-Source: docs/09-testing-plan.md §9–10, docs/18-failure-recovery-specification.md
+Source: docs/ARCHITECTURE.md §9–10, docs/ARCHITECTURE.md
 """
 
 import pytest

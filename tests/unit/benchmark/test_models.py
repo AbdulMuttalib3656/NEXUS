@@ -1,6 +1,6 @@
 """
 Unit tests for BenchmarkTask and related models (Phase 5).
-Source: docs/15-benchmark-specification.md, docs/11-data-model.md
+Source: docs/ARCHITECTURE.md, docs/ARCHITECTURE.md
 """
 
 import time

@@ -4,7 +4,7 @@ Executes benchmark tasks across Condition A, Condition B, and Condition C
 with strict parity controls, budget enforcement, telemetry persistence,
 randomized task order, and interleaved condition scheduling.
 
-Source: docs/15-benchmark-specification.md, docs/16-experiment-design.md
+Source: docs/ARCHITECTURE.md, docs/ARCHITECTURE.md
 """
 
 from __future__ import annotations

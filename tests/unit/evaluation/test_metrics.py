@@ -1,6 +1,6 @@
 """
 Unit tests for evaluation metrics engine (Phase 5).
-Source: docs/17-evaluation-metrics.md
+Source: docs/ARCHITECTURE.md
 """
 
 import pytest

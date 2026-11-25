@@ -7,7 +7,7 @@ Responsible for:
 - Producing git diff / commit evidence
 - Prohibited from arbitrary shell execution and docker lifecycle management
 
-Source: docs/12-agent-contracts.md §Coder, docs/05-ai-specification.md
+Source: docs/ARCHITECTURE.md §Coder, docs/ARCHITECTURE.md
 """
 
 from __future__ import annotations

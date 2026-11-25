@@ -1,6 +1,6 @@
 """Pydantic schemas for the NEXUS product API (Phase 9).
 
-Source: docs/07-api-specification.md, docs/11-data-model.md
+Source: docs/ARCHITECTURE.md, docs/ARCHITECTURE.md
 """
 
 from __future__ import annotations

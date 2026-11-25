@@ -2,9 +2,9 @@
 Tool Protocol, ToolRegistry, and PermissionPolicy.
 
 Sources:
-  docs/14-tool-execution-specification.md §Common Tool Interface
-  docs/12-agent-contracts.md (agent → tool permission matrix)
-  docs/08-security-specification.md §3–4
+  docs/ARCHITECTURE.md §Common Tool Interface
+  docs/ARCHITECTURE.md (agent → tool permission matrix)
+  docs/ARCHITECTURE.md §3–4
 
 Security enforcement is deterministic code, NOT LLM instructions.
 An agent requesting a tool outside its contract receives a ToolOutput
@@ -23,7 +23,7 @@ _log = get_logger("app.tools.base")
 
 
 # ------------------------------------------------------------------ #
-# Permission matrix — from docs/12-agent-contracts.md                 #
+# Permission matrix — from docs/ARCHITECTURE.md                 #
 # Format: { agent_name: {allowed_tool_names} }                        #
 # "controller" is a special internal caller with no restrictions.      #
 # ------------------------------------------------------------------ #
@@ -54,7 +54,7 @@ _WRITE_OPERATIONS: dict[str, set[str]] = {
 # Agents that may NOT perform write operations on any tool
 _READ_ONLY_AGENTS: set[str] = {"planner", "verifier"}
 
-# Only the controller may invoke rollback — per docs/14-tool-execution-specification.md §git
+# Only the controller may invoke rollback — per docs/ARCHITECTURE.md §git
 _ROLLBACK_ONLY_CONTROLLER: bool = True
 
 
@@ -108,7 +108,7 @@ def _check_permission(
 @runtime_checkable
 class Tool(Protocol):
     """
-    Common tool interface per docs/14-tool-execution-specification.md.
+    Common tool interface per docs/ARCHITECTURE.md.
 
     All tool implementations must satisfy this Protocol.
     """
@@ -129,11 +129,11 @@ class ToolRegistry:
     Registry of available tools with permission enforcement.
 
     Agents call tools exclusively through the ToolRegistry — they never
-    import tool implementations directly (docs/04-software-architecture.md §7).
+    import tool implementations directly (docs/ARCHITECTURE.md §7).
 
     On a permission violation:
     - Returns ToolOutput(success=False, error=...) to the caller
-    - Logs a security event (docs/08-security-specification.md §3)
+    - Logs a security event (docs/ARCHITECTURE.md §3)
     - Does NOT raise — a denied tool call is a structured failure, not a crash
     """
 

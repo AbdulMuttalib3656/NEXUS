@@ -1,7 +1,7 @@
 """
 Benchmark task loader with strict Hidden Evaluator isolation (Phase 5).
 
-Source: docs/15-benchmark-specification.md, docs/08-security-specification.md §22
+Source: docs/ARCHITECTURE.md, docs/ARCHITECTURE.md §22
 """
 
 from __future__ import annotations
@@ -143,7 +143,7 @@ def get_for_agent(task_or_id: BenchmarkTask | str | Path) -> dict[str, Any]:
 
     CRITICAL SECURITY INVARIANT:
     hidden_acceptance_tests and ground_truth are STRIPPED completely.
-    Source: docs/08-security-specification.md §22
+    Source: docs/ARCHITECTURE.md §22
     """
     task = task_or_id if isinstance(task_or_id, BenchmarkTask) else load_task(task_or_id)
     return task.to_agent_dict()

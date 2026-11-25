@@ -11,10 +11,10 @@ Two execution paths:
                                container mounted at /workspace; used for live
                                research campaign runs (V1 / Phase 5+).
 
-Source: docs/15-benchmark-specification.md §Independent Evaluation,
-        docs/08-security-specification.md §22 Hidden Evaluator Isolation,
-        docs/17-evaluation-metrics.md §False-Release Rate,
-        docs/24-docker-execution-specification.md
+Source: docs/ARCHITECTURE.md §Independent Evaluation,
+        docs/ARCHITECTURE.md §22 Hidden Evaluator Isolation,
+        docs/ARCHITECTURE.md §False-Release Rate,
+        docs/ARCHITECTURE.md
 """
 
 from __future__ import annotations
@@ -61,7 +61,7 @@ class IndependentEvaluator:
     """
     Independent Evaluator running hidden acceptance tests.
 
-    Crucial Architectural Invariants (docs/08-security-specification.md §22):
+    Crucial Architectural Invariants (docs/ARCHITECTURE.md §22):
     1. Independent of all agents (Tester, Verifier never see hidden tests).
     2. Operates only on final post-mission repository state.
     3. Detects divergence (False Releases) when mission released but hidden tests fail.
