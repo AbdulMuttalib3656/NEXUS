@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NEXUS — Autonomous Software Engineering Orchestrator</title>
+  <title>NEXUS · Verified autonomous software engineering</title>
   <link rel="stylesheet" href="/static/styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
       <div class="brand-icon">N</div>
       <div>
         <div class="brand-title">NEXUS</div>
-        <div class="brand-subtitle">Autonomous Software Engineering Platform</div>
+        <div class="brand-subtitle">Verified autonomous engineering</div>
       </div>
     </div>
 
@@ -29,19 +29,19 @@
       </button>
       <button id="nav-btn-build" class="nav-btn" onclick="switchTab('build')">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
-        Build New
+        Build
       </button>
       <button id="nav-btn-repo" class="nav-btn" onclick="switchTab('repo')">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-        Existing Repo
+        Repository
       </button>
       <button id="nav-btn-demo" class="nav-btn" onclick="switchTab('demo')">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        Demo Catalog
+        Demos
       </button>
       <button id="nav-btn-active" class="nav-btn" onclick="switchTab('active')">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 15l5-3-5-3v6z"/></svg>
-        Active Execution
+        Live
       </button>
       <button id="nav-btn-history" class="nav-btn" onclick="switchTab('history')">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -69,68 +69,66 @@
     <!-- TAB 0: OVERVIEW HUB (THREE PRIMARY CAPABILITIES)                       -->
     <!-- ====================================================================== -->
     <section id="tab-hub" class="tab-pane active">
-      <div style="margin-bottom: 2rem; border-left: 3px solid var(--accent-blue); padding-left: 1rem;">
-        <h1 style="font-size: 1.8rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.5rem;">
-          Mission control
-        </h1>
-        <p style="font-size: 1rem; color: var(--text-secondary); max-width: 760px;">
-          Start a mission and follow it through every stage. Each step only advances when tests and checks back it up.<br><strong>Plan → Implement → Test → Deploy → Observe → Diagnose → Repair → Verify → Independent Evaluation</strong>.
-        </p>
-      </div>
-
-      <!-- The Three Primary Capabilities Grid -->
-      <div class="hero-grid">
-        <!-- Capability 1: BUILD NEW -->
-        <div class="hero-card build-new" onclick="switchTab('build')">
-          <div>
-            <div class="hero-icon green">
-              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
-            </div>
-            <span class="hero-badge badge-diff-easy">Greenfield Synthesis</span>
-            <div class="hero-title">BUILD NEW</div>
-            <div class="hero-desc">
-              "Describe what you want to build."
-              <br><br>
-              NEXUS interprets natural language, designs architecture, creates physical project repositories on disk, generates tests, and proves functional correctness through autonomous lifecycle execution.
-            </div>
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="live-dot"></span> Multi-agent software engineering</span>
+          <h1 class="hero-title">Ship code that has<br><span class="accent">proven it works.</span></h1>
+          <p class="hero-sub">Describe a feature or point NEXUS at a repository. Five specialist agents plan, write, test and repair the change inside a Docker sandbox. It is only released after hidden acceptance tests pass.</p>
+          <div class="hero-cta">
+            <button class="btn btn-lg" onclick="switchTab('build')">Start a build</button>
+            <button class="btn btn-secondary btn-lg" onclick="switchTab('demo')">Try a demo task</button>
           </div>
-          <button class="btn" style="width: 100%;">Launch Build New →</button>
         </div>
-
-        <!-- Capability 2: EXISTING REPOSITORY -->
-        <div class="hero-card existing-repo" onclick="switchTab('repo')">
-          <div>
-            <div class="hero-icon blue">
-              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-            </div>
-            <span class="hero-badge badge-diff-intermediate">Repository Engineering</span>
-            <div class="hero-title">EXISTING REPOSITORY</div>
-            <div class="hero-desc">
-              "Give NEXUS a codebase and an engineering task."
-              <br><br>
-              Isolates the target Git workspace, establishes checkpoints, executes changes, runs regression test suites, handles diagnosis and repair, and submits to independent evaluation.
-            </div>
-          </div>
-          <button class="btn btn-secondary" style="width: 100%;">Connect Repository →</button>
-        </div>
-
-        <!-- Capability 3: DEMO -->
-        <div class="hero-card demo-mode" onclick="switchTab('demo')">
-          <div>
-            <div class="hero-icon amber">
-              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            </div>
-            <span class="hero-badge badge-diff-hard">20 Curated Tasks</span>
-            <div class="hero-title">DEMO CATALOG</div>
-            <div class="hero-desc">
-              "Watch NEXUS autonomously engineer real software."
-              <br><br>
-              Explore 6 independent Git repositories and 20 verified missions progressing from Easy to Very Hard, featuring real test failure recovery, regression detection, and Docker container evaluations.
-            </div>
-          </div>
-          <button class="btn btn-secondary" style="width: 100%;">Explore Demo Tasks →</button>
+        <div class="hero-terminal" aria-hidden="true">
+          <div class="term-bar"><i></i><i></i><i></i><span>mission · demo-01</span></div>
+          <pre><span class="t-dim">$</span> nexus run demo-01-health-metadata
+<span class="t-ok">PLAN</span>       planner    steps mapped to 4 acceptance criteria
+<span class="t-ok">IMPLEMENT</span>  coder      change committed · git checkpoint
+<span class="t-ok">TEST</span>       tester     5 passed · 0 failed
+<span class="t-ok">DEPLOY</span>     sandbox    isolated container started
+<span class="t-ok">VERIFY</span>     verifier   all criteria met
+<span class="t-accent">RELEASE</span>    evaluator  hidden tests passed
+<span class="t-dim">95.4 s · 3 LLM calls · $0.0045</span></pre>
         </div>
       </div>
+
+      <div class="stat-strip" id="hub-stats">
+        <div class="stat"><div class="stat-num" id="hub-stat-total">–</div><div class="stat-label">Missions run</div></div>
+        <div class="stat"><div class="stat-num" id="hub-stat-released">–</div><div class="stat-label">Released after verification</div></div>
+        <div class="stat"><div class="stat-num" id="hub-stat-time">–</div><div class="stat-label">Median time to release</div></div>
+        <div class="stat"><div class="stat-num">0</div><div class="stat-label">Unverified releases allowed</div></div>
+      </div>
+
+      <h2 class="section-title">Pick how you want to work</h2>
+      <div class="mode-grid">
+        <button class="mode-card" onclick="switchTab('build')">
+          <span class="mode-tag">Build</span>
+          <h3>New project from a spec</h3>
+          <p>Write what you want in plain English. NEXUS creates the repo, the code and the tests, then proves they pass.</p>
+          <span class="mode-link">Open builder →</span>
+        </button>
+        <button class="mode-card" onclick="switchTab('repo')">
+          <span class="mode-tag">Repository</span>
+          <h3>Change an existing codebase</h3>
+          <p>Point it at a local git repo and describe the task. Every step is checkpointed and rolled back if a repair fails.</p>
+          <span class="mode-link">Connect repo →</span>
+        </button>
+        <button class="mode-card" onclick="switchTab('demo')">
+          <span class="mode-tag">Demo</span>
+          <h3>Watch it on curated tasks</h3>
+          <p>20 ready-made tasks on 6 sample services, from easy fixes to multi-file features with failure recovery.</p>
+          <span class="mode-link">Browse demos →</span>
+        </button>
+      </div>
+
+      <h2 class="section-title">How a mission moves</h2>
+      <ol class="flow">
+        <li><b>Plan</b><span>Requirements become steps tied to acceptance criteria.</span></li>
+        <li><b>Implement</b><span>The coder edits files through permission-checked tools only.</span></li>
+        <li><b>Test &amp; deploy</b><span>Code runs in an isolated container with CPU, memory and time limits.</span></li>
+        <li><b>Diagnose &amp; repair</b><span>Failures go to the debugger, with a retry budget and loop detection.</span></li>
+        <li><b>Release</b><span>Hidden tests the agents never see make the final call.</span></li>
+      </ol>
     </section>
 
     <!-- ====================================================================== -->

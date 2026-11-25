@@ -1097,3 +1097,20 @@ function formatEvidence(ev) {
     .join("\n");
   return text.replace(/\n/g, "\n");
 }
+
+// Overview stats, computed from real mission records.
+async function loadHubStats() {
+  try {
+    const res = await fetch("/api/v1/missions");
+    if (!res.ok) return;
+    const data = await res.json();
+    const missions = Array.isArray(data) ? data : (data.missions || []);
+    const released = missions.filter(m => m.current_state === "RELEASE" && m.status === "completed");
+    const times = released.map(m => m.duration_seconds).filter(Boolean).sort((a, b) => a - b);
+    const median = times.length ? times[Math.floor(times.length / 2)] : null;
+    document.getElementById("hub-stat-total").textContent = missions.length.toLocaleString();
+    document.getElementById("hub-stat-released").textContent = released.length.toLocaleString();
+    document.getElementById("hub-stat-time").textContent = median ? `${Math.round(median)} s` : "–";
+  } catch (_) { /* stats are optional */ }
+}
+document.addEventListener("DOMContentLoaded", loadHubStats);
