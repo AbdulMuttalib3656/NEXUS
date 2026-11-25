@@ -410,7 +410,13 @@ class LifecycleRunner:
 
     def _failure_target_for(self, state: MissionState, mission: Mission) -> MissionState:
         """Route to appropriate failure/diagnostic/rollback state on unrecoverable step failure."""
-        if state in {MissionState.PLAN, MissionState.IMPLEMENT, MissionState.DIAGNOSE}:
+        if state in {MissionState.PLAN, MissionState.DIAGNOSE}:
+            return MissionState.FAILED
+        if state is MissionState.IMPLEMENT:
+            # A bad first attempt (patch didn't apply, code didn't import) is
+            # usually fixable: hand it to the debugger while budget remains.
+            if mission.recovery_attempts < self.evaluator.max_recovery_attempts:
+                return MissionState.DIAGNOSE
             return MissionState.FAILED
         if mission.recovery_attempts >= self.evaluator.max_recovery_attempts:
             return MissionState.ROLLBACK

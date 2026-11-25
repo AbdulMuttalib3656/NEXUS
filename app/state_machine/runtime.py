@@ -151,7 +151,7 @@ class TransitionEvaluator:
     def _allowed(source: MissionState, target: MissionState) -> bool:
         graph = {
             MissionState.PLAN: {MissionState.IMPLEMENT, MissionState.FAILED},
-            MissionState.IMPLEMENT: {MissionState.TEST, MissionState.FAILED},
+            MissionState.IMPLEMENT: {MissionState.TEST, MissionState.DIAGNOSE, MissionState.FAILED},
             MissionState.TEST: {MissionState.DEPLOY, MissionState.DIAGNOSE, MissionState.ROLLBACK, MissionState.FAILED},
             MissionState.DEPLOY: {MissionState.OBSERVE, MissionState.DIAGNOSE, MissionState.ROLLBACK, MissionState.FAILED},
             MissionState.OBSERVE: {MissionState.VERIFY, MissionState.DIAGNOSE, MissionState.ROLLBACK, MissionState.FAILED},

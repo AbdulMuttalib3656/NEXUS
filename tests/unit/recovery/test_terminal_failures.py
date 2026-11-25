@@ -35,7 +35,7 @@ async def test_planning_failure_routes_to_failed():
 
 
 @pytest.mark.asyncio
-async def test_implement_failure_routes_to_failed():
+async def test_implement_failure_goes_to_diagnose_then_fails_when_budget_spent():
     store = InMemoryMissionStore()
     mission = store.create("m-fail-impl", ["c1"])
     evaluator = TransitionEvaluator(store)
@@ -53,10 +53,20 @@ async def test_implement_failure_routes_to_failed():
 
     # PLAN -> IMPLEMENT
     await runner.run_step(mission.id)
-    # IMPLEMENT fails -> FAILED
+    # A failed first implementation is handed to the debugger, not abandoned
     m, _ = await runner.run_step(mission.id)
-    assert m.state is MissionState.FAILED
-    assert m.terminal is True
+    assert m.state is MissionState.DIAGNOSE
+    assert m.recovery_attempts == 1
+
+    # With the recovery budget already spent, the same failure is terminal
+    store2 = InMemoryMissionStore()
+    m2 = store2.create("m-fail-impl-2", ["c1"])
+    runner2 = LifecycleRunner(TransitionEvaluator(store2), tools, FailImplProvider())
+    await runner2.run_step(m2.id)
+    m2.recovery_attempts = runner2.evaluator.max_recovery_attempts
+    m2, _ = await runner2.run_step(m2.id)
+    assert m2.state is MissionState.FAILED
+    assert m2.terminal is True
 
 
 @pytest.mark.asyncio
