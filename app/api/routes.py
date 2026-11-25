@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 from collections.abc import AsyncGenerator
 
 from fastapi import APIRouter, HTTPException, Query, status
@@ -28,6 +29,8 @@ from app.services.artifact_service import get_artifact_tree, get_file_content, r
 from app.services.build_new_service import BuildNewService
 from app.services.demo_service import DemoService
 from app.services.mission_service import MissionService
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/v1")
 _service: MissionService | None = None
@@ -105,12 +108,12 @@ def create_mission(req: MissionCreateRequest) -> MissionDetailResponse:
     try:
         return service.create_mission(req)
     except ValueError as exc:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc))
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
     except Exception as exc:  # noqa: BLE001
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Failed to create mission: {exc}",
-        )
+            detail="Failed to create mission",
+        ) from exc
 
 
 @router.post("/missions/{mission_id}/start", response_model=MissionDetailResponse)
@@ -120,12 +123,12 @@ async def start_mission(mission_id: str) -> MissionDetailResponse:
     try:
         return await service.start_mission(mission_id)
     except KeyError:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Mission '{mission_id}' not found")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Mission '{mission_id}' not found") from None
     except Exception as exc:  # noqa: BLE001
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Failed to start mission: {exc}",
-        )
+            detail="Failed to start mission",
+        ) from exc
 
 
 @router.post("/missions/{mission_id}/cancel", response_model=MissionDetailResponse)
@@ -135,12 +138,12 @@ def cancel_mission(mission_id: str) -> MissionDetailResponse:
     try:
         return service.cancel_mission(mission_id)
     except KeyError:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Mission '{mission_id}' not found")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Mission '{mission_id}' not found") from None
     except Exception as exc:  # noqa: BLE001
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Failed to cancel mission: {exc}",
-        )
+            detail="Failed to cancel mission",
+        ) from exc
 
 
 @router.get("/missions", response_model=list[MissionSummaryResponse])
@@ -249,12 +252,12 @@ async def start_demo_task(req: DemoTaskStartRequest) -> MissionDetailResponse:
         )
         return await service.start_mission(mission_id)
     except KeyError as exc:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc))
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
     except Exception as exc:  # noqa: BLE001
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Failed to start demo mission: {exc}",
-        )
+            detail="Failed to start demo mission",
+        ) from exc
 
 
 # ==============================================================================
@@ -277,8 +280,8 @@ async def build_new_project(req: BuildNewRequest) -> MissionDetailResponse:
     except Exception as exc:  # noqa: BLE001
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Failed to build new project: {exc}",
-        )
+            detail="Failed to build new project",
+        ) from exc
 
 
 # ==============================================================================
