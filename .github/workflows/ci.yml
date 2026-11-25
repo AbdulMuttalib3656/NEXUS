@@ -32,4 +32,28 @@ jobs:
       - name: Lint
         run: ruff check app --exit-zero
       - name: Unit + security tests
-        run: pytest tests/unit tests/security -q
+        run: pytest tests/unit tests/security -q --cov=app --cov-report=term --cov-report=xml
+      - name: Coverage summary
+        if: matrix.python == '3.12'
+        run: python -c "import xml.etree.ElementTree as E;r=E.parse('coverage.xml').getroot();print(f\"COVERAGE {float(r.get('line-rate'))*100:.1f}%\")" | tee -a $GITHUB_STEP_SUMMARY
+
+  integration:
+    runs-on: ubuntu-latest
+    needs: test
+    timeout-minutes: 30
+    env:
+      GROQ_API_KEY: ci-dummy-key
+      NEXUS_API_KEY: ci-dummy-key
+      DATABASE_URL: sqlite:///ci.db
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: |
+          git config --global user.name "ci"
+          git config --global user.email "ci@example.com"
+      - run: python scripts/setup_benchmark_repos.py
+      - name: Integration tests (Docker sandbox, git, tools)
+        run: pytest tests/integration -q
