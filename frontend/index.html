@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS — Autonomous Software Engineering Orchestrator</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Application Header -->
+  <header class="app-header">
+    <div class="brand" onclick="switchTab('hub')" style="cursor: pointer;">
+      <div class="brand-icon">N</div>
+      <div>
+        <div class="brand-title">NEXUS</div>
+        <div class="brand-subtitle">Autonomous Software Engineering Platform</div>
+      </div>
+    </div>
+
+    <!-- Primary Navigation Tabs -->
+    <nav class="header-nav">
+      <button id="nav-btn-hub" class="nav-btn active" onclick="switchTab('hub')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Overview
+      </button>
+      <button id="nav-btn-build" class="nav-btn" onclick="switchTab('build')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+        Build New
+      </button>
+      <button id="nav-btn-repo" class="nav-btn" onclick="switchTab('repo')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+        Existing Repo
+      </button>
+      <button id="nav-btn-demo" class="nav-btn" onclick="switchTab('demo')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Demo Catalog
+      </button>
+      <button id="nav-btn-active" class="nav-btn" onclick="switchTab('active')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 15l5-3-5-3v6z"/></svg>
+        Active Execution
+      </button>
+      <button id="nav-btn-history" class="nav-btn" onclick="switchTab('history')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        History
+      </button>
+    </nav>
+
+    <!-- System Health Indicators -->
+    <div class="system-status">
+      <div id="status-docker" class="status-indicator" title="Docker Container Substrate">
+        <div id="dot-docker" class="status-dot"></div>
+        <span>Docker: <strong id="lbl-docker">Checking...</strong></span>
+      </div>
+      <div id="status-llm" class="status-indicator" title="Underlying LLM Provider">
+        <div id="dot-llm" class="status-dot"></div>
+        <span>LLM: <strong id="lbl-llm">Checking...</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="app-container">
+
+    <!-- ====================================================================== -->
+    <!-- TAB 0: OVERVIEW HUB (THREE PRIMARY CAPABILITIES)                       -->
+    <!-- ====================================================================== -->
+    <section id="tab-hub" class="tab-pane active">
+      <div style="margin-bottom: 2rem; text-align: center;">
+        <h1 style="font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; color: #fff; margin-bottom: 0.5rem;">
+          Autonomous Long-Horizon Software Engineering
+        </h1>
+        <p style="font-size: 1rem; color: var(--text-secondary); max-width: 760px; margin: 0 auto;">
+          NEXUS orchestrates multi-agent engineering missions across an evidence-gated 12-state lifecycle:
+          <strong>Plan → Implement → Test → Deploy → Observe → Diagnose → Repair → Verify → Independent Evaluation</strong>.
+        </p>
+      </div>
+
+      <!-- The Three Primary Capabilities Grid -->
+      <div class="hero-grid">
+        <!-- Capability 1: BUILD NEW -->
+        <div class="hero-card build-new" onclick="switchTab('build')">
+          <div>
+            <div class="hero-icon green">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+            </div>
+            <span class="hero-badge badge-diff-easy">Greenfield Synthesis</span>
+            <div class="hero-title">BUILD NEW</div>
+            <div class="hero-desc">
+              "Describe what you want to build."
+              <br><br>
+              NEXUS interprets natural language, designs architecture, creates physical project repositories on disk, generates tests, and proves functional correctness through autonomous lifecycle execution.
+            </div>
+          </div>
+          <button class="btn" style="width: 100%;">Launch Build New →</button>
+        </div>
+
+        <!-- Capability 2: EXISTING REPOSITORY -->
+        <div class="hero-card existing-repo" onclick="switchTab('repo')">
+          <div>
+            <div class="hero-icon blue">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            </div>
+            <span class="hero-badge badge-diff-intermediate">Repository Engineering</span>
+            <div class="hero-title">EXISTING REPOSITORY</div>
+            <div class="hero-desc">
+              "Give NEXUS a codebase and an engineering task."
+              <br><br>
+              Isolates the target Git workspace, establishes checkpoints, executes changes, runs regression test suites, handles diagnosis and repair, and submits to independent evaluation.
+            </div>
+          </div>
+          <button class="btn btn-secondary" style="width: 100%;">Connect Repository →</button>
+        </div>
+
+        <!-- Capability 3: DEMO -->
+        <div class="hero-card demo-mode" onclick="switchTab('demo')">
+          <div>
+            <div class="hero-icon amber">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <span class="hero-badge badge-diff-hard">20 Curated Tasks</span>
+            <div class="hero-title">DEMO CATALOG</div>
+            <div class="hero-desc">
+              "Watch NEXUS autonomously engineer real software."
+              <br><br>
+              Explore 6 independent Git repositories and 20 verified missions progressing from Easy to Very Hard, featuring real test failure recovery, regression detection, and Docker container evaluations.
+            </div>
+          </div>
+          <button class="btn btn-secondary" style="width: 100%;">Explore Demo Tasks →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 1: BUILD NEW WORKFLOW                                              -->
+    <!-- ====================================================================== -->
+    <section id="tab-build" class="tab-pane">
+      <div class="card" style="max-width: 900px; margin: 0 auto;">
+        <div class="card-header">
+          <div class="card-title">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+            Build New Software Project from Natural Language
+          </div>
+          <span class="badge badge-diff-easy">Autonomous Synthesis</span>
+        </div>
+
+        <form id="form-build-new" onsubmit="handleBuildNew(event)">
+          <!-- Natural Language Project Description -->
+          <div class="form-group">
+            <label class="form-label" for="input-build-desc">Project Specification</label>
+            <textarea id="input-build-desc" class="form-textarea" rows="4" required placeholder="Describe what you want to build in natural language... (e.g. Build a task management API with users, projects, tasks, priorities, filtering, pagination, validation, automated tests and Docker support)"></textarea>
+            
+            <div style="margin-top: 0.75rem;">
+              <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">Sample Specifications:</span>
+              <div class="prompt-chips-container">
+                <button type="button" class="prompt-chip" onclick="applyBuildPrompt('Build a task management API with users, projects, tasks, priorities, filtering, pagination, validation, automated tests and Docker support.')">Task Management API</button>
+                <button type="button" class="prompt-chip" onclick="applyBuildPrompt('Build a personal expense-tracking API with users, categories, transactions, monthly summaries, validation, automated tests and Docker support.')">Personal Expense Tracker API</button>
+                <button type="button" class="prompt-chip" onclick="applyBuildPrompt('Build an analytics pipeline with CSV ingestion, data validation, metrics aggregation, grouped reporting, and automated tests.')">Analytics Data Pipeline</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Name (Optional) -->
+          <div class="form-group">
+            <label class="form-label" for="input-build-name">Project Name (Optional)</label>
+            <input id="input-build-name" class="form-input" type="text" placeholder="e.g. taskflow-core">
+          </div>
+
+          <!-- Acceptance Criteria -->
+          <div class="form-group">
+            <label class="form-label">Acceptance Criteria</label>
+            <div id="build-criteria-container" class="criteria-list">
+              <div class="criteria-item">
+                <input class="form-input criteria-input" type="text" value="Project contains working source code, tests, and configuration" required>
+                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)">✕</button>
+              </div>
+              <div class="criteria-item">
+                <input class="form-input criteria-input" type="text" value="Health endpoint returns 200 OK with version metadata" required>
+                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)">✕</button>
+              </div>
+              <div class="criteria-item">
+                <input class="form-input criteria-input" type="text" value="Core CRUD and summary functionality operate as specified" required>
+                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)">✕</button>
+              </div>
+              <div class="criteria-item">
+                <input class="form-input criteria-input" type="text" value="All automated pytest unit tests pass with zero failures" required>
+                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)">✕</button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;" onclick="addCriteriaTo('build-criteria-container')">+ Add Criterion</button>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="btn-submit-build" class="btn" style="width: 100%; padding: 0.85rem; font-size: 1rem;">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Start Build New Project
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 2: EXISTING REPOSITORY WORKFLOW                                    -->
+    <!-- ====================================================================== -->
+    <section id="tab-repo" class="tab-pane">
+      <div class="card" style="max-width: 900px; margin: 0 auto;">
+        <div class="card-header">
+          <div class="card-title">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            Create Autonomous Engineering Mission
+          </div>
+          <span class="badge badge-diff-intermediate">Repository Isolation</span>
+        </div>
+
+        <form id="form-create-mission" onsubmit="handleCreateMission(event)">
+          <!-- Repository Path -->
+          <div class="form-group">
+            <label class="form-label" for="input-repo-path">Repository Local Path</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <input id="input-repo-path" class="form-input" type="text" required placeholder="e.g. C:\Users\user\Desktop\NEXUS\demo\repositories\mini-api" value="">
+              <button type="button" id="btn-validate-repo" class="btn btn-secondary" onclick="handleValidateRepo()">Validate</button>
+            </div>
+            <div class="form-help">NEXUS isolates the repository into an ephemeral workspace with Git checkpointing before modification.</div>
+            <div id="repo-validation-feedback" style="margin-top: 0.5rem; display: none;"></div>
+          </div>
+
+          <!-- Mission Title -->
+          <div class="form-group">
+            <label class="form-label" for="input-title">Mission Objective</label>
+            <input id="input-title" class="form-input" type="text" required placeholder="e.g. Implement item category filtering with unit tests">
+          </div>
+
+          <!-- Acceptance Criteria -->
+          <div class="form-group">
+            <label class="form-label">Acceptance Criteria (Evidence-Gated)</label>
+            <div id="criteria-container" class="criteria-list">
+              <div class="criteria-item">
+                <input class="form-input criteria-input" type="text" value="GET /items supports optional category query parameter" required>
+                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)">✕</button>
+              </div>
+              <div class="criteria-item">
+                <input class="form-input criteria-input" type="text" value="Unfiltered requests remain backward compatible" required>
+                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)">✕</button>
+              </div>
+              <div class="criteria-item">
+                <input class="form-input criteria-input" type="text" value="All automated pytest tests pass" required>
+                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)">✕</button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;" onclick="addCriteriaTo('criteria-container')">+ Add Criterion</button>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="btn-submit-mission" class="btn" style="width: 100%; padding: 0.85rem; font-size: 1rem;">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Initialize and Start Repository Mission
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 3: DEMO CATALOG (6 REPOSITORIES + 20 TASKS)                        -->
+    <!-- ====================================================================== -->
+    <section id="tab-demo" class="tab-pane">
+      <div style="margin-bottom: 1.5rem;">
+        <h2 style="font-size: 1.4rem; font-weight: 700; color: #fff; margin-bottom: 0.35rem;">Curated Demo Catalog</h2>
+        <p style="font-size: 0.875rem; color: var(--text-secondary);">
+          Real software engineering missions running against 6 independent Git repositories with verified canonical baselines.
+        </p>
+      </div>
+
+      <!-- 6 Canonical Repositories Grid -->
+      <div style="margin-bottom: 1.5rem;">
+        <div style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.75rem;">
+          Canonical Demo Repositories
+        </div>
+        <div id="demo-repos-container" class="demo-repos-grid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+
+      <!-- 20 Demo Tasks Explorer -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Engineering Tasks
+          </div>
+          <div style="display: flex; gap: 0.5rem;" id="demo-diff-filters">
+            <button class="btn btn-secondary active" style="font-size: 0.75rem; padding: 0.2rem 0.6rem;" onclick="filterDemoTasks('ALL')">All (20)</button>
+            <button class="btn btn-secondary" style="font-size: 0.75rem; padding: 0.2rem 0.6rem;" onclick="filterDemoTasks('EASY')">Easy</button>
+            <button class="btn btn-secondary" style="font-size: 0.75rem; padding: 0.2rem 0.6rem;" onclick="filterDemoTasks('INTERMEDIATE')">Intermediate</button>
+            <button class="btn btn-secondary" style="font-size: 0.75rem; padding: 0.2rem 0.6rem;" onclick="filterDemoTasks('HARD')">Hard</button>
+            <button class="btn btn-secondary" style="font-size: 0.75rem; padding: 0.2rem 0.6rem;" onclick="filterDemoTasks('VERY HARD')">Very Hard</button>
+          </div>
+        </div>
+
+        <div id="demo-tasks-container" class="task-grid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 4: ACTIVE MISSION EXECUTION                                        -->
+    <!-- ====================================================================== -->
+    <section id="tab-active" class="tab-pane">
+      <div id="no-active-mission" class="empty-state card">
+        <div class="empty-state-icon">⚡</div>
+        <div class="empty-state-title">No Active Mission Selected</div>
+        <div class="empty-state-desc">Select a Demo task or launch a Build New mission to observe real autonomous engineering execution.</div>
+        <div style="margin-top: 1rem; display: flex; gap: 0.75rem; justify-content: center;">
+          <button class="btn" onclick="switchTab('demo')">Open Demo Catalog</button>
+          <button class="btn btn-secondary" onclick="switchTab('build')">Build New</button>
+        </div>
+      </div>
+
+      <div id="active-mission-view" style="display: none;">
+        <!-- Header Banner -->
+        <div class="mission-status-banner">
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <h2 id="view-mission-title" style="font-size: 1.25rem; font-weight: 700;">Loading...</h2>
+              <span id="view-mission-mode-badge" class="badge badge-mode-repo">EXISTING REPOSITORY</span>
+              <span id="view-mission-badge" class="badge badge-plan">PLAN</span>
+            </div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">
+              ID: <span id="view-mission-id" style="font-family: var(--font-mono);"></span> | 
+              Repo: <span id="view-mission-repo"></span> | 
+              Elapsed: <strong id="view-mission-elapsed" style="color: var(--text-primary);">0s</strong>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button id="btn-cancel-mission" class="btn btn-danger" onclick="handleCancelMission()">Cancel Mission</button>
+            <button id="btn-open-artifact" class="btn btn-secondary" onclick="openArtifactModal()">Inspect Artifact</button>
+            <button id="btn-open-report" class="btn btn-secondary" onclick="openReportModal()">Final Report</button>
+          </div>
+        </div>
+
+        <!-- Visual Lifecycle State Machine -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M4 10h16M10 4v16"/></svg>
+              Lifecycle State Machine
+            </div>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Deterministic Evidence-Gated Transitions</span>
+          </div>
+
+          <div class="state-machine-graph">
+            <!-- Row 1: Forward Path -->
+            <div class="state-nodes-row">
+              <div id="node-PLAN" class="state-node active">PLAN</div>
+              <div class="state-edge">→</div>
+              <div id="node-IMPLEMENT" class="state-node">IMPLEMENT</div>
+              <div class="state-edge">→</div>
+              <div id="node-TEST" class="state-node">TEST</div>
+              <div class="state-edge">→</div>
+              <div id="node-DEPLOY" class="state-node">DEPLOY</div>
+              <div class="state-edge">→</div>
+              <div id="node-OBSERVE" class="state-node">OBSERVE</div>
+              <div class="state-edge">→</div>
+              <div id="node-VERIFY" class="state-node">VERIFY</div>
+              <div class="state-edge">→</div>
+              <div id="node-RELEASE" class="state-node">RELEASE</div>
+            </div>
+
+            <!-- Row 2: Recovery Loop -->
+            <div class="state-nodes-row" style="margin-top: 1rem;">
+              <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Recovery:</span>
+              <div id="node-DIAGNOSE" class="state-node" style="border-color: rgba(245, 158, 11, 0.4);">DIAGNOSE</div>
+              <div class="state-edge">⇄</div>
+              <div id="node-REPAIR" class="state-node" style="border-color: rgba(245, 158, 11, 0.4);">REPAIR</div>
+              <div class="state-edge" style="margin-left: 2rem;">|</div>
+              <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Terminal:</span>
+              <div id="node-ROLLBACK" class="state-node" style="border-color: rgba(244, 63, 94, 0.4);">ROLLBACK</div>
+              <div id="node-FAILED" class="state-node" style="border-color: rgba(244, 63, 94, 0.4);">FAILED</div>
+              <div id="node-CANCELLED" class="state-node">CANCELLED</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Telemetry Summary Bar -->
+        <div class="telemetry-grid">
+          <div class="telemetry-card">
+            <div id="tel-calls" class="telemetry-val">0</div>
+            <div class="telemetry-lbl">LLM Invocations</div>
+          </div>
+          <div class="telemetry-card">
+            <div id="tel-tokens" class="telemetry-val">0</div>
+            <div class="telemetry-lbl">Tokens (In / Out)</div>
+          </div>
+          <div class="telemetry-card">
+            <div id="tel-cost" class="telemetry-val">$0.00</div>
+            <div class="telemetry-lbl">Estimated Cost</div>
+          </div>
+          <div class="telemetry-card">
+            <div id="tel-tools" class="telemetry-val">0</div>
+            <div class="telemetry-lbl">Tool Operations</div>
+          </div>
+          <div class="telemetry-card">
+            <div id="tel-recovery" class="telemetry-val">0</div>
+            <div class="telemetry-lbl">Recovery Cycles</div>
+          </div>
+          <div class="telemetry-card">
+            <div id="tel-agent" class="telemetry-val" style="font-size: 1rem; color: var(--accent-cyan);">PLANNER</div>
+            <div class="telemetry-lbl">Active Agent</div>
+          </div>
+        </div>
+
+        <!-- 2-Column Execution Details -->
+        <div class="execution-grid">
+          <!-- Left Column -->
+          <div>
+            <!-- Latest Action Banner -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Latest Autonomous Action</div>
+              </div>
+              <div id="view-latest-action" style="font-size: 0.95rem; font-weight: 500; color: #fff; padding: 0.5rem 0;">
+                Initializing mission...
+              </div>
+            </div>
+
+            <!-- Execution Event Timeline -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Execution Event Timeline</div>
+                <span id="timeline-count" style="font-size: 0.8rem; color: var(--text-muted);">0 events</span>
+              </div>
+              <div id="timeline-container" class="event-timeline"></div>
+            </div>
+
+            <!-- Git Changes & Diff Viewer -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Repository Changes (Git Diff)</div>
+                <span id="diff-commit-info" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted);">HEAD</span>
+              </div>
+              <div id="diff-files-summary" style="margin-bottom: 0.75rem; display: none;"></div>
+              <div id="diff-viewer" class="diff-container">
+                <span style="color: var(--text-muted);">No commit modifications recorded yet.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div>
+            <!-- Acceptance Criteria Checklist -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Acceptance Criteria</div>
+              </div>
+              <ul id="view-criteria-list" style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.875rem;"></ul>
+            </div>
+
+            <!-- Layer 1: Repository Test Execution (Tester Agent) -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">1. Repository Test Execution</div>
+                <span id="test-results-badge" class="badge">NOT RUN</span>
+              </div>
+              <div id="test-results-details" style="font-size: 0.85rem; color: var(--text-secondary);">
+                <div style="color: var(--text-muted);">Command: <code id="test-cmd" style="color: var(--text-primary);">N/A</code></div>
+                <div style="margin-top: 0.35rem;">Passed: <strong id="test-passed-cnt" style="color: #34d399;">0</strong> | Failed: <strong id="test-failed-cnt" style="color: #f87171;">0</strong></div>
+                <div id="test-files-used" style="margin-top: 0.35rem; font-size: 0.78rem; color: var(--text-muted);"></div>
+              </div>
+            </div>
+
+            <!-- Layer 2: NEXUS Verification (Verifier Agent) -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">2. NEXUS Acceptance Verification</div>
+                <span id="verify-status-badge" class="badge">PENDING</span>
+              </div>
+              <div id="verify-details" style="font-size: 0.85rem; color: var(--text-secondary);">
+                <div id="verify-notes">Read-only Verifier Agent evaluates mission acceptance criteria before release candidate.</div>
+              </div>
+            </div>
+
+            <!-- Layer 3: Independent Evaluator (Docker Container Hidden Tests) -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">3. Independent Evaluation</div>
+                <span id="eval-status-badge" class="badge">PENDING</span>
+              </div>
+              <div id="eval-details" style="font-size: 0.85rem;">
+                <div style="margin-bottom: 0.5rem; color: var(--text-muted);">
+                  Docker Container: <span id="eval-container-id" style="font-family: var(--font-mono); color: var(--text-primary);">N/A</span>
+                </div>
+                <div id="eval-divergence" style="display: none; padding: 0.5rem; background: rgba(244, 63, 94, 0.15); border: 1px solid var(--accent-rose); border-radius: var(--radius-sm); color: #f87171; margin-bottom: 0.5rem;">
+                  ⚠ Divergence Detected: Agent claimed success but Independent Evaluator rejected the release candidate.
+                </div>
+                <div id="eval-result-text" style="color: var(--text-secondary);">
+                  Evaluation runs in an isolated ephemeral container with hidden tests upon candidate release.
+                </div>
+              </div>
+            </div>
+
+            <!-- Failures & Recovery Diagnostics -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Failures & Diagnostics</div>
+                <span id="failure-count-badge" class="badge">0 Failures</span>
+              </div>
+              <div id="failures-container" style="font-size: 0.85rem; max-height: 240px; overflow-y: auto;">
+                <span style="color: var(--text-muted);">No failure records detected.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 5: MISSION HISTORY                                                 -->
+    <!-- ====================================================================== -->
+    <section id="tab-history" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            Historical Engineering Missions
+          </div>
+          <button class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;" onclick="loadHistory()">Refresh</button>
+        </div>
+
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Mission ID</th>
+                <th>Objective</th>
+                <th>Mode / Repository</th>
+                <th>Status</th>
+                <th>Outcome State</th>
+                <th>Duration</th>
+                <th>Evaluator</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body">
+              <tr><td colspan="8" style="text-align: center; color: var(--text-muted);">Loading mission history...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Final Mission Report Modal -->
+  <div id="modal-report" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); z-index: 200; align-items: center; justify-content: center;">
+    <div class="card" style="width: 90%; max-width: 900px; max-height: 90vh; overflow-y: auto; margin: 0;">
+      <div class="card-header">
+        <div class="card-title">Final Engineering Mission Report</div>
+        <button class="btn btn-secondary" onclick="closeReportModal()">✕ Close</button>
+      </div>
+      <div id="report-modal-content" style="font-size: 0.9rem;"></div>
+    </div>
+  </div>
+
+  <!-- Artifact Inspector Modal -->
+  <div id="modal-artifact" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px); z-index: 210; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 2rem 1rem;">
+    <div class="card" style="width: 100%; max-width: 1100px; margin: 0 auto;">
+      <div class="card-header" style="position: sticky; top: 0; background: var(--bg-card); z-index: 1; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem; margin-bottom: 0;">
+        <div>
+          <div class="card-title">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2z"/><path d="M3 7l9-4 9 4"/></svg>
+            Project Artifact
+          </div>
+          <div id="artifact-meta-bar" style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;"></div>
+        </div>
+        <button class="btn btn-secondary" onclick="closeArtifactModal()">✕ Close</button>
+      </div>
+
+      <!-- Artifact Body -->
+      <div id="artifact-body" style="display: flex; gap: 1rem; padding: 1rem 0; min-height: 500px;">
+        <!-- Left: File Tree -->
+        <div id="artifact-tree-panel" style="width: 260px; min-width: 200px; flex-shrink: 0; border-right: 1px solid var(--border-color); padding-right: 1rem; overflow-y: auto; max-height: 70vh;">
+          <div style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.6rem;">FILES</div>
+          <div id="artifact-tree" style="font-size: 0.82rem; font-family: var(--font-mono);"></div>
+        </div>
+        <!-- Right: Code Viewer -->
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column;">
+          <div id="artifact-file-header" style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; min-height: 1.5rem;">
+            <span id="artifact-file-name" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan);"></span>
+            <span id="artifact-file-size" style="font-size: 0.75rem; color: var(--text-muted);"></span>
+          </div>
+          <div id="artifact-viewer-content" style="flex: 1; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1rem; overflow: auto; max-height: 65vh;">
+            <div id="artifact-placeholder" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; min-height: 300px; color: var(--text-muted); gap: 0.5rem;">
+              <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="opacity:0.4;"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span style="font-size: 0.85rem;">Select a file from the tree to view its contents</span>
+            </div>
+            <pre id="artifact-code-view" style="display:none; margin:0; white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.6; color: var(--text-primary);"></pre>
+            <div id="artifact-error-view" style="display:none; color: var(--text-muted); font-size: 0.85rem; padding: 1rem 0;"></div>
+          </div>
+          <div id="artifact-loading" style="display:none; text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.85rem;">Loading file...</div>
+        </div>
+      </div>
+
+      <!-- Unavailable state -->
+      <div id="artifact-unavailable" style="display:none; padding: 2rem; text-align: center;">
+        <div style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;">⚠ Project Artifact Unavailable</div>
+        <div id="artifact-unavailable-reason" style="font-size: 0.82rem; color: var(--text-muted);"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
