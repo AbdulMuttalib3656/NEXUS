@@ -233,7 +233,7 @@ function renderDemoTasks() {
           </div>
           <div class="task-desc">${escapeHtml(t.description)}</div>
           <div class="task-criteria-chips">
-            ${(t.acceptance_criteria || []).map(c => `<span class="criteria-chip">✔ ${escapeHtml(c)}</span>`).join("")}
+            ${(t.acceptance_criteria || []).map(c => `<span class="criteria-chip">${escapeHtml(c)}</span>`).join("")}
           </div>
         </div>
         <div>
@@ -307,15 +307,15 @@ async function handleValidateRepo() {
 
     if (data.valid) {
       feedback.innerHTML = `
-        <div style="padding: 0.5rem 0.75rem; background: rgba(16, 185, 129, 0.1); border: 1px solid var(--accent-green); border-radius: var(--radius-sm); font-size: 0.82rem; color: #34d399;">
-          ✔ <strong>Valid Git Repository Verified</strong><br>
+        <div style="padding: 0.5rem 0.75rem; background: rgba(92, 201, 138, 0.1); border: 1px solid var(--accent-green); border-radius: var(--radius-sm); font-size: 0.82rem; color: #34d399;">
+          <strong>Valid Git Repository Verified</strong><br>
           Branch: <code>${data.current_branch}</code> | Head: <code>${(data.head_commit || "").slice(0, 10)}</code> | Files: ${data.file_count} | Clean: ${data.is_clean ? "Yes" : "Modified"}
         </div>
       `;
     } else {
       feedback.innerHTML = `
-        <div style="padding: 0.5rem 0.75rem; background: rgba(244, 63, 94, 0.1); border: 1px solid var(--accent-rose); border-radius: var(--radius-sm); font-size: 0.82rem; color: #f87171;">
-          ✕ <strong>Invalid Repository:</strong> ${escapeHtml(data.error)}
+        <div style="padding: 0.5rem 0.75rem; background: rgba(229, 72, 77, 0.1); border: 1px solid var(--accent-rose); border-radius: var(--radius-sm); font-size: 0.82rem; color: #f87171;">
+          <strong>Invalid Repository:</strong> ${escapeHtml(data.error)}
         </div>
       `;
     }
@@ -330,7 +330,7 @@ function addCriteriaTo(containerId) {
   div.className = "criteria-item";
   div.innerHTML = `
     <input class="form-input criteria-input" type="text" placeholder="Enter measurable acceptance criterion" required>
-    <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)">✕</button>
+    <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)"></button>
   `;
   container.appendChild(div);
 }
@@ -428,7 +428,7 @@ function setupActiveMissionView(mission) {
   const criteriaList = document.getElementById("view-criteria-list");
   criteriaList.innerHTML = (mission.acceptance_criteria || []).map(c => `
     <li style="display: flex; align-items: flex-start; gap: 0.5rem;">
-      <span style="color: var(--accent-green);">✔</span>
+      <span style="color: var(--accent-green);"></span>
       <span>${escapeHtml(c)}</span>
     </li>
   `).join("");
@@ -612,7 +612,7 @@ function updateExecutionUI(data) {
   failBadge.textContent = `${failures.length} Failures`;
   if (failures.length > 0) {
     failContainer.innerHTML = failures.map(f => `
-      <div style="padding: 0.5rem; background: rgba(244, 63, 94, 0.1); border-left: 3px solid var(--accent-rose); margin-bottom: 0.5rem; border-radius: var(--radius-sm);">
+      <div style="padding: 0.5rem; background: rgba(229, 72, 77, 0.1); border-left: 3px solid var(--accent-rose); margin-bottom: 0.5rem; border-radius: var(--radius-sm);">
         <div style="font-weight: 600; color: #f87171;">${f.category} (${f.state_origin})</div>
         <div style="font-size: 0.78rem; color: var(--text-muted);">${escapeHtml(f.root_cause_hypothesis || 'Failure recorded')}</div>
       </div>
@@ -785,7 +785,7 @@ async function openReportModal() {
       <div style="margin-bottom: 1rem;">
         <h4 style="font-size: 0.9rem; font-weight: 600; margin-bottom: 0.35rem;">Acceptance Criteria Verification</h4>
         <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem;">
-          ${(m.acceptance_criteria || []).map(c => `<li>✔ ${escapeHtml(c)}</li>`).join("")}
+          ${(m.acceptance_criteria || []).map(c => `<li>${escapeHtml(c)}</li>`).join("")}
         </ul>
       </div>
 
@@ -808,7 +808,7 @@ async function openReportModal() {
         <div style="background: var(--bg-secondary); padding: 0.75rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-size: 0.85rem;">
           Status: <strong>${m.evaluator?.passed ? '<span style="color: #34d399;">PASSED</span>' : '<span style="color: #f87171;">FAILED / PENDING</span>'}</strong> | 
           Container: <code>${m.evaluator?.container_id ? m.evaluator.container_id.slice(0, 12) : 'host-evaluator'}</code>
-          ${m.evaluator?.divergence_detected ? '<div style="color: #f87171; margin-top: 0.35rem;">⚠ Divergence Detected: Agent claimed release but hidden evaluation failed.</div>' : ''}
+          ${m.evaluator?.divergence_detected ? '<div style="color: #f87171; margin-top: 0.35rem;">Divergence Detected: Agent claimed release but hidden evaluation failed.</div>' : ''}
         </div>
       </div>
 
@@ -981,7 +981,7 @@ function _renderTreeEntries(entries, container, depth) {
           e.style.background = "";
         });
         row.classList.add("selected");
-        row.style.background = "rgba(59,130,246,0.15)";
+        row.style.background = "rgba(255, 107, 53,0.15)";
         _loadFileContent(entry.path, entry.name, entry.size, entry.text);
       });
 
@@ -1045,9 +1045,9 @@ function closeArtifactModal() {
 
 function _fileIconColor(ext) {
   const map = {
-    py: "#f59e0b", js: "#eab308", ts: "#3b82f6", tsx: "#3b82f6", jsx: "#06b6d4",
-    md: "#8b5cf6", json: "#10b981", yaml: "#10b981", yml: "#10b981", toml: "#10b981",
-    html: "#f97316", css: "#a855f7", sql: "#06b6d4", sh: "#34d399", go: "#06b6d4",
+    py: "#e8b04a", js: "#eab308", ts: "#ff6b35", tsx: "#ff6b35", jsx: "#4fb3bf",
+    md: "#8e9aaf", json: "#5cc98a", yaml: "#5cc98a", yml: "#5cc98a", toml: "#5cc98a",
+    html: "#f97316", css: "#a855f7", sql: "#4fb3bf", sh: "#34d399", go: "#4fb3bf",
     rs: "#f97316", dockerfile: "#2563eb",
   };
   return map[ext] || "var(--text-muted)";

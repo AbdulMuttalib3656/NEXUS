@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="/static/styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -69,13 +69,12 @@
     <!-- TAB 0: OVERVIEW HUB (THREE PRIMARY CAPABILITIES)                       -->
     <!-- ====================================================================== -->
     <section id="tab-hub" class="tab-pane active">
-      <div style="margin-bottom: 2rem; text-align: center;">
-        <h1 style="font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; color: #fff; margin-bottom: 0.5rem;">
-          Autonomous Long-Horizon Software Engineering
+      <div style="margin-bottom: 2rem; border-left: 3px solid var(--accent-blue); padding-left: 1rem;">
+        <h1 style="font-size: 1.8rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.5rem;">
+          Mission control
         </h1>
-        <p style="font-size: 1rem; color: var(--text-secondary); max-width: 760px; margin: 0 auto;">
-          NEXUS orchestrates multi-agent engineering missions across an evidence-gated 12-state lifecycle:
-          <strong>Plan → Implement → Test → Deploy → Observe → Diagnose → Repair → Verify → Independent Evaluation</strong>.
+        <p style="font-size: 1rem; color: var(--text-secondary); max-width: 760px;">
+          Start a mission and follow it through every stage. Each step only advances when tests and checks back it up.<br><strong>Plan → Implement → Test → Deploy → Observe → Diagnose → Repair → Verify → Independent Evaluation</strong>.
         </p>
       </div>
 
@@ -175,19 +174,19 @@
             <div id="build-criteria-container" class="criteria-list">
               <div class="criteria-item">
                 <input class="form-input criteria-input" type="text" value="Project contains working source code, tests, and configuration" required>
-                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)">✕</button>
+                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)"></button>
               </div>
               <div class="criteria-item">
                 <input class="form-input criteria-input" type="text" value="Health endpoint returns 200 OK with version metadata" required>
-                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)">✕</button>
+                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)"></button>
               </div>
               <div class="criteria-item">
                 <input class="form-input criteria-input" type="text" value="Core CRUD and summary functionality operate as specified" required>
-                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)">✕</button>
+                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)"></button>
               </div>
               <div class="criteria-item">
                 <input class="form-input criteria-input" type="text" value="All automated pytest unit tests pass with zero failures" required>
-                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)">✕</button>
+                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)"></button>
               </div>
             </div>
             <button type="button" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;" onclick="addCriteriaTo('build-criteria-container')">+ Add Criterion</button>
@@ -239,15 +238,15 @@
             <div id="criteria-container" class="criteria-list">
               <div class="criteria-item">
                 <input class="form-input criteria-input" type="text" value="GET /items supports optional category query parameter" required>
-                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)">✕</button>
+                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)"></button>
               </div>
               <div class="criteria-item">
                 <input class="form-input criteria-input" type="text" value="Unfiltered requests remain backward compatible" required>
-                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)">✕</button>
+                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)"></button>
               </div>
               <div class="criteria-item">
                 <input class="form-input criteria-input" type="text" value="All automated pytest tests pass" required>
-                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)">✕</button>
+                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)"></button>
               </div>
             </div>
             <button type="button" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;" onclick="addCriteriaTo('criteria-container')">+ Add Criterion</button>
@@ -310,7 +309,7 @@
     <!-- ====================================================================== -->
     <section id="tab-active" class="tab-pane">
       <div id="no-active-mission" class="empty-state card">
-        <div class="empty-state-icon">⚡</div>
+        <div class="empty-state-icon"></div>
         <div class="empty-state-title">No Active Mission Selected</div>
         <div class="empty-state-desc">Select a Demo task or launch a Build New mission to observe real autonomous engineering execution.</div>
         <div style="margin-top: 1rem; display: flex; gap: 0.75rem; justify-content: center;">
@@ -377,8 +376,8 @@
               <div id="node-REPAIR" class="state-node" style="border-color: rgba(245, 158, 11, 0.4);">REPAIR</div>
               <div class="state-edge" style="margin-left: 2rem;">|</div>
               <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Terminal:</span>
-              <div id="node-ROLLBACK" class="state-node" style="border-color: rgba(244, 63, 94, 0.4);">ROLLBACK</div>
-              <div id="node-FAILED" class="state-node" style="border-color: rgba(244, 63, 94, 0.4);">FAILED</div>
+              <div id="node-ROLLBACK" class="state-node" style="border-color: rgba(229, 72, 77, 0.4);">ROLLBACK</div>
+              <div id="node-FAILED" class="state-node" style="border-color: rgba(229, 72, 77, 0.4);">FAILED</div>
               <div id="node-CANCELLED" class="state-node">CANCELLED</div>
             </div>
           </div>
@@ -492,8 +491,8 @@
                 <div style="margin-bottom: 0.5rem; color: var(--text-muted);">
                   Docker Container: <span id="eval-container-id" style="font-family: var(--font-mono); color: var(--text-primary);">N/A</span>
                 </div>
-                <div id="eval-divergence" style="display: none; padding: 0.5rem; background: rgba(244, 63, 94, 0.15); border: 1px solid var(--accent-rose); border-radius: var(--radius-sm); color: #f87171; margin-bottom: 0.5rem;">
-                  ⚠ Divergence Detected: Agent claimed success but Independent Evaluator rejected the release candidate.
+                <div id="eval-divergence" style="display: none; padding: 0.5rem; background: rgba(229, 72, 77, 0.15); border: 1px solid var(--accent-rose); border-radius: var(--radius-sm); color: #f87171; margin-bottom: 0.5rem;">
+                  Divergence Detected: Agent claimed success but Independent Evaluator rejected the release candidate.
                 </div>
                 <div id="eval-result-text" style="color: var(--text-secondary);">
                   Evaluation runs in an isolated ephemeral container with hidden tests upon candidate release.
@@ -554,18 +553,18 @@
   </main>
 
   <!-- Final Mission Report Modal -->
-  <div id="modal-report" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); z-index: 200; align-items: center; justify-content: center;">
+  <div id="modal-report" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8);  z-index: 200; align-items: center; justify-content: center;">
     <div class="card" style="width: 90%; max-width: 900px; max-height: 90vh; overflow-y: auto; margin: 0;">
       <div class="card-header">
         <div class="card-title">Final Engineering Mission Report</div>
-        <button class="btn btn-secondary" onclick="closeReportModal()">✕ Close</button>
+        <button class="btn btn-secondary" onclick="closeReportModal()">Close</button>
       </div>
       <div id="report-modal-content" style="font-size: 0.9rem;"></div>
     </div>
   </div>
 
   <!-- Artifact Inspector Modal -->
-  <div id="modal-artifact" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px); z-index: 210; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 2rem 1rem;">
+  <div id="modal-artifact" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85);  z-index: 210; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 2rem 1rem;">
     <div class="card" style="width: 100%; max-width: 1100px; margin: 0 auto;">
       <div class="card-header" style="position: sticky; top: 0; background: var(--bg-card); z-index: 1; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem; margin-bottom: 0;">
         <div>
@@ -575,7 +574,7 @@
           </div>
           <div id="artifact-meta-bar" style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;"></div>
         </div>
-        <button class="btn btn-secondary" onclick="closeArtifactModal()">✕ Close</button>
+        <button class="btn btn-secondary" onclick="closeArtifactModal()">Close</button>
       </div>
 
       <!-- Artifact Body -->
@@ -605,7 +604,7 @@
 
       <!-- Unavailable state -->
       <div id="artifact-unavailable" style="display:none; padding: 2rem; text-align: center;">
-        <div style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;">⚠ Project Artifact Unavailable</div>
+        <div style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;">Project Artifact Unavailable</div>
         <div id="artifact-unavailable-reason" style="font-size: 0.82rem; color: var(--text-muted);"></div>
       </div>
     </div>
