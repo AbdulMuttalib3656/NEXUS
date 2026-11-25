@@ -172,19 +172,19 @@
             <div id="build-criteria-container" class="criteria-list">
               <div class="criteria-item">
                 <input class="form-input criteria-input" type="text" value="Project contains working source code, tests, and configuration" required>
-                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)"></button>
+                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)" aria-label="Remove criterion" title="Remove">&times;</button>
               </div>
               <div class="criteria-item">
                 <input class="form-input criteria-input" type="text" value="Health endpoint returns 200 OK with version metadata" required>
-                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)"></button>
+                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)" aria-label="Remove criterion" title="Remove">&times;</button>
               </div>
               <div class="criteria-item">
                 <input class="form-input criteria-input" type="text" value="Core CRUD and summary functionality operate as specified" required>
-                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)"></button>
+                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)" aria-label="Remove criterion" title="Remove">&times;</button>
               </div>
               <div class="criteria-item">
                 <input class="form-input criteria-input" type="text" value="All automated pytest unit tests pass with zero failures" required>
-                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)"></button>
+                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)" aria-label="Remove criterion" title="Remove">&times;</button>
               </div>
             </div>
             <button type="button" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;" onclick="addCriteriaTo('build-criteria-container')">+ Add Criterion</button>
@@ -236,15 +236,15 @@
             <div id="criteria-container" class="criteria-list">
               <div class="criteria-item">
                 <input class="form-input criteria-input" type="text" value="GET /items supports optional category query parameter" required>
-                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)"></button>
+                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)" aria-label="Remove criterion" title="Remove">&times;</button>
               </div>
               <div class="criteria-item">
                 <input class="form-input criteria-input" type="text" value="Unfiltered requests remain backward compatible" required>
-                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)"></button>
+                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)" aria-label="Remove criterion" title="Remove">&times;</button>
               </div>
               <div class="criteria-item">
                 <input class="form-input criteria-input" type="text" value="All automated pytest tests pass" required>
-                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)"></button>
+                <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)" aria-label="Remove criterion" title="Remove">&times;</button>
               </div>
             </div>
             <button type="button" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;" onclick="addCriteriaTo('criteria-container')">+ Add Criterion</button>
@@ -264,7 +264,7 @@
     <!-- ====================================================================== -->
     <section id="tab-demo" class="tab-pane">
       <div style="margin-bottom: 1.5rem;">
-        <h2 style="font-size: 1.4rem; font-weight: 700; color: #fff; margin-bottom: 0.35rem;">Curated Demo Catalog</h2>
+        <h2 style="font-size: 1.4rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.35rem;">Curated Demo Catalog</h2>
         <p style="font-size: 0.875rem; color: var(--text-secondary);">
           Real software engineering missions running against 6 independent Git repositories with verified canonical baselines.
         </p>
@@ -418,7 +418,7 @@
               <div class="card-header">
                 <div class="card-title">Latest Autonomous Action</div>
               </div>
-              <div id="view-latest-action" style="font-size: 0.95rem; font-weight: 500; color: #fff; padding: 0.5rem 0;">
+              <div id="view-latest-action" style="font-size: 0.95rem; font-weight: 500; color: var(--text-primary); padding: 0.5rem 0;">
                 Initializing mission...
               </div>
             </div>

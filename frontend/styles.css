@@ -296,7 +296,7 @@ body {
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.1);
   box-shadow: none;
 }
 
@@ -505,7 +505,7 @@ body {
   font-size: 1.3rem;
   font-weight: 700;
   font-family: var(--font-mono);
-  color: #fff;
+  color: var(--text-primary);
   margin-bottom: 0.2rem;
 }
 
@@ -547,7 +547,7 @@ body {
 }
 
 .data-table tr:hover {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(15, 23, 42, 0.02);
 }
 
 /* Empty & Error States */
@@ -617,7 +617,7 @@ body {
 
 .hero-card:hover {
   background: var(--bg-card-hover);
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(15, 23, 42, 0.2);
   transform: translateY(-2px);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
@@ -696,7 +696,7 @@ body {
 }
 
 .repo-card:hover {
-  border-color: rgba(255, 255, 255, 0.25);
+  border-color: rgba(15, 23, 42, 0.25);
   background: var(--bg-tertiary);
 }
 
@@ -716,13 +716,13 @@ body {
 .repo-card-title {
   font-size: 1rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--text-primary);
 }
 
 .repo-tech-pill {
   font-size: 0.7rem;
   font-family: var(--font-mono);
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(15, 23, 42, 0.06);
   padding: 0.2rem 0.5rem;
   border-radius: var(--radius-sm);
   color: var(--accent-cyan);
@@ -741,7 +741,7 @@ body {
   color: var(--text-muted);
   display: flex;
   justify-content: space-between;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(15, 23, 42, 0.05);
   padding-top: 0.5rem;
 }
 
@@ -768,7 +768,7 @@ body {
 
 .task-card:hover {
   background: var(--bg-tertiary);
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(15, 23, 42, 0.18);
 }
 
 .task-info {
@@ -802,8 +802,8 @@ body {
 
 .criteria-chip {
   font-size: 0.72rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(15, 23, 42, 0.06);
   padding: 0.15rem 0.5rem;
   border-radius: var(--radius-sm);
   color: var(--text-muted);
@@ -912,3 +912,47 @@ h1, h2, h3 { letter-spacing: -0.01em; }
   .stat:nth-child(2) { border-right: 0; }
   .mode-grid, .flow { grid-template-columns: 1fr; }
 }
+
+/* ===================== Mixed theme: light content, dark chrome ===================== */
+:root {
+  --bg-primary: #f4f6f9;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #eef1f5;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
+  --border-color: #e2e6ec;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #8a94a6;
+  --accent-blue: #f0561d;
+  --accent-cyan: #0e7c86;
+  --accent-green: #16a34a;
+  --accent-amber: #b7791f;
+  --accent-rose: #dc2626;
+  --accent-purple: #64748b;
+}
+body { background: var(--bg-primary); color: var(--text-primary); }
+.card, .mode-card, .stat-strip { box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.08); }
+
+/* Dark surfaces: header, hero band, terminal-like blocks */
+.app-header, .hero {
+  --bg-primary: #0f1012; --bg-secondary: #16181b; --bg-tertiary: #1c1f23; --bg-card: #17191c;
+  --border-color: #2a2e33; --text-primary: #ededed; --text-secondary: #a1a1a6; --text-muted: #6b6f76;
+  --accent-blue: #ff6b35; --accent-green: #5cc98a;
+  color: var(--text-primary);
+}
+.app-header { background: rgba(15,16,18,.96); }
+.hero { background: #0f1012; box-shadow: 0 0 0 100vmax #0f1012; clip-path: inset(0 -100vmax); padding: 4rem 0 3.5rem; margin-bottom: 2.5rem; }
+.hero::before { opacity: .35; }
+.stat-strip { margin-top: 0; }
+.hero-terminal { box-shadow: 0 30px 60px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(255,107,53,.15); }
+
+/* Code, logs and diffs stay dark for readability */
+pre, code, .timeline-content [style*="font-mono"], .code-viewer, .diff-view {
+  background-color: #0f1117; color: #d6dbe4; border-radius: var(--radius-sm);
+}
+code { padding: .1rem .35rem; }
+.btn:not(.btn-secondary):not(.btn-danger) { color: #fff; }
+.btn-secondary { background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color); }
+.hero .btn-secondary { background: transparent; }
+#tab-hub .hero { margin-top: -2rem; }

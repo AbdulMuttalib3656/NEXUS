@@ -348,7 +348,7 @@ function addCriteriaTo(containerId) {
   div.className = "criteria-item";
   div.innerHTML = `
     <input class="form-input criteria-input" type="text" placeholder="Enter measurable acceptance criterion" required>
-    <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)"></button>
+    <button type="button" class="btn btn-secondary" onclick="removeCriteria(this)" aria-label="Remove criterion" title="Remove">&times;</button>
   `;
   container.appendChild(div);
 }
@@ -446,7 +446,7 @@ function setupActiveMissionView(mission) {
   const criteriaList = document.getElementById("view-criteria-list");
   criteriaList.innerHTML = (mission.acceptance_criteria || []).map(c => `
     <li style="display: flex; align-items: flex-start; gap: 0.5rem;">
-      <span style="color: var(--accent-green);"></span>
+      <span style="color: var(--accent-green); font-weight: 700;">&check;</span>
       <span>${escapeHtml(c)}</span>
     </li>
   `).join("");
@@ -557,7 +557,7 @@ function updateExecutionUI(data) {
             <span>SEQ #${e.sequence} | ${e.from_state ? e.from_state + ' → ' : ''}<strong>${e.to_state}</strong></span>
             <span>${new Date((e.timestamp || Date.now() / 1000) * 1000).toLocaleTimeString()}</span>
           </div>
-          <div style="font-weight: 500; color: #fff;">${escapeHtml(e.reason || 'State transition executed')}</div>
+          <div style="font-weight: 500; color: var(--text-primary);">${escapeHtml(e.reason || 'State transition executed')}</div>
           ${e.evidence ? `<div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-cyan); margin-top: 0.25rem; white-space: pre-wrap; max-height: 220px; overflow: auto;">${escapeHtml(formatEvidence(e.evidence.payload || e.evidence))}</div>` : ''}
         </div>
       </div>
@@ -774,7 +774,7 @@ async function openReportModal() {
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-color);">
         <div>
           <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.35rem;">
-            <h3 style="font-size: 1.15rem; font-weight: 700; color: #fff;">${escapeHtml(m.title)}</h3>
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary);">${escapeHtml(m.title)}</h3>
             <span class="badge ${badgeClass}">${modeLabel}</span>
           </div>
           <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">
@@ -911,7 +911,7 @@ async function openArtifactModal(overrideMissionId) {
     else if (modeKey.includes("DEMO")) { modeLabel = "DEMO"; modeColor = "var(--accent-amber)"; }
 
     document.getElementById("artifact-meta-bar").innerHTML =
-      `<span style="background: rgba(255,255,255,0.06); color: ${modeColor}; padding: 0.15rem 0.5rem; border-radius: 4px; font-weight: 600; font-size: 0.72rem; text-transform: uppercase; font-family: var(--font-mono); margin-right: 0.5rem;">${modeLabel}</span>` +
+      `<span style="background: rgba(15, 23, 42, 0.06); color: ${modeColor}; padding: 0.15rem 0.5rem; border-radius: 4px; font-weight: 600; font-size: 0.72rem; text-transform: uppercase; font-family: var(--font-mono); margin-right: 0.5rem;">${modeLabel}</span>` +
       `<span style="color: var(--text-secondary);">${escapeHtml(meta.project_name || "Project")}</span>` +
       (meta.title ? ` <span style="color: var(--text-muted);">— ${escapeHtml(meta.title)}</span>` : "");
 
@@ -1010,7 +1010,7 @@ function _renderTreeEntries(entries, container, depth) {
       });
 
       // Hover effect
-      row.addEventListener("mouseenter", () => { if (!row.classList.contains("selected")) row.style.background = "rgba(255,255,255,0.04)"; });
+      row.addEventListener("mouseenter", () => { if (!row.classList.contains("selected")) row.style.background = "rgba(15, 23, 42, 0.04)"; });
       row.addEventListener("mouseleave", () => { if (!row.classList.contains("selected")) row.style.background = ""; });
 
       el.appendChild(row);
