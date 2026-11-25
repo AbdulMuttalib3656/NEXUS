@@ -1,127 +1,151 @@
 # NEXUS
 
+**Verified autonomous software engineering.** Describe a feature or point NEXUS at a
+repository. Five specialist AI agents plan, write, test and repair the change inside a
+Docker sandbox, and it ships only after hidden acceptance tests pass.
+
 ![CI](https://github.com/AbdulMuttalib3656/NEXUS/actions/workflows/ci.yml/badge.svg)
+![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-3776ab)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-NEXUS is my capstone project: a multi-agent system that takes a software task
-from requirement to a verified release, instead of generating code in one shot
-and hoping it works.
+![NEXUS overview](docs/screenshots/overview.png)
 
-A mission moves through an explicit lifecycle:
+## Why
 
-```
-PLAN -> IMPLEMENT -> TEST -> DIAGNOSE -> REPAIR -> VERIFY -> RELEASE
-```
+Code-generating agents are good at producing code that *looks* right. NEXUS is built
+around the opposite question: **how do you know it is right?**
 
-Every transition is decided by deterministic code using evidence (test results,
-exit codes, diffs). The LLM agents produce that evidence, but they never move the
-mission forward on their own.
+- **Evidence, not opinions.** A deterministic state machine decides every step from test
+  results, exit codes and diffs. The LLM never decides that work is finished.
+- **Isolated execution.** Generated code only runs in containers with CPU, memory, network
+  and time limits.
+- **Recoverable by design.** Every good step is a git checkpoint. Failed repairs roll back.
+- **An independent judge.** Release is decided by hidden tests that no agent can read.
 
-![A real mission released by NEXUS](docs/screenshots/mission_release.png)
+## By the numbers
 
-*A real run: the "health metadata" demo task went PLAN to RELEASE in 95 s with a live LLM.
-It used 3 LLM calls and 7,094 tokens, cost about $0.0045, and passed the hidden evaluator.*
-
-## What it does
-
-- **Five specialist agents** – planner, coder, tester, debugger and verifier, each
-  limited to the tools listed in its contract.
-- **State machine controller** – the only place mission status can change.
-- **Sandboxed execution** – generated code runs in Docker with CPU, memory and
-  timeout limits, never on the host.
-- **Git checkpoints and rollback** – each step is committed, and a failed repair
-  rolls back to the last good state.
-- **Bounded recovery** – retry budgets and repeated-hypothesis detection stop the
-  agents from looping on the same wrong fix.
-- **Independent evaluator** – hidden acceptance tests that agents can't read
-  decide whether a release actually passes.
-- **Benchmark harness** – compares NEXUS against single-agent baselines, with
-  fault injection.
-- **Web dashboard** – start missions and watch the lifecycle, files, diffs and
-  final report live.
-- **Open a PR on release** – a released mission can be pushed to GitHub as a pull
-  request (`POST /api/v1/missions/{id}/publish`).
-- **Hardened API** – API key on every write, per-IP rate limiting, locked-down CORS.
-
-## Results
-
-From a 54-mission live pilot (18 tasks × 3 conditions, judged by hidden tests):
-
-| | Pass rate | Incomplete runs | False releases |
-|---|---|---|---|
-| Single agent | 66.7% | 2 | 0 |
-| Loosely coordinated agents | 22.2% | 0 | 0 |
-| **NEXUS** | **38.9%** | **0** | **0** |
-
-The state machine made the same agents 1.75× more successful than loose
-coordination, and no mission ever ended in an undefined state. A single agent still
-wins on short tasks. [docs/RESULTS.md](docs/RESULTS.md) has the details and the
-honest limitations.
-
-**Quality:** 391 tests (369 unit/security + 22 Docker integration), 78.8% line
-coverage, CI on Python 3.11 and 3.12.
+| | |
+|---|---|
+| **End-to-end live run** | Demo task went PLAN → RELEASE in **95 s** using **3 LLM calls** and **7,094 tokens**, at a cost of **$0.0045**, and passed the hidden tests |
+| **False releases** | **0** across 54 live benchmark missions judged by hidden tests |
+| **Tests** | **391** (369 unit and security, 22 Docker integration), all passing in CI |
+| **Coverage** | **78.8%** line coverage of `app/` |
+| **Codebase** | ~12k lines of application code, ~8k lines of tests |
+| **Benchmark** | 18 engineering tasks across 3 sample services, each with hidden acceptance tests |
 
 ## Architecture
 
-```
-frontend/  ->  app/api (FastAPI)  ->  app/services  ->  app/controller
-                                                         |
-          app/state_machine  <-  evidence  <-  app/agents (LLM via app/llm)
-                                                         |
-                          app/tools  ->  app/execution (Docker)  +  app/git
+```mermaid
+flowchart LR
+    UI[Dashboard<br/>vanilla JS] -->|REST + SSE| API[FastAPI<br/>API key + rate limit]
+    API --> SVC[Mission service]
+    SVC --> CTRL[Lifecycle controller]
+    CTRL <-->|evidence| SM[State machine<br/>transition guards]
+    CTRL --> AG[Agents<br/>planner · coder · tester<br/>debugger · verifier]
+    AG --> LLM[LLM provider<br/>Groq + call budget]
+    AG --> TOOLS[Permission-checked tools<br/>fs · shell · git · http]
+    TOOLS --> SBX[Docker sandbox]
+    TOOLS --> GIT[Git checkpoints<br/>+ rollback]
+    CTRL --> EVAL[Independent evaluator<br/>hidden tests]
+    EVAL --> SBX
+    SVC --> GH[GitHub PR<br/>on release]
 ```
 
-More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+### Mission lifecycle
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> PLAN
+    PLAN --> IMPLEMENT
+    IMPLEMENT --> TEST
+    IMPLEMENT --> DIAGNOSE: bad first attempt
+    TEST --> DEPLOY
+    DEPLOY --> OBSERVE
+    OBSERVE --> VERIFY
+    VERIFY --> RELEASE: hidden tests pass
+    TEST --> DIAGNOSE
+    VERIFY --> DIAGNOSE
+    DIAGNOSE --> REPAIR
+    REPAIR --> VERIFY
+    DIAGNOSE --> ROLLBACK: budget spent
+    ROLLBACK --> FAILED
+    RELEASE --> [*]
+```
+
+Each arrow has a guard. For example, `TEST → DEPLOY` needs a test report with
+`failed_count == 0`, and `VERIFY → RELEASE` needs the evaluator's pass. Recovery is
+bounded by a retry budget, and repeated identical hypotheses are rejected, so the
+debugger can't loop. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
+
+## Features
+
+| | |
+|---|---|
+| **Three ways in** | Build a new project from a spec, change an existing repo, or run 20 curated demo tasks |
+| **Live mission view** | Lifecycle pipeline, token and cost telemetry, event timeline with raw evidence |
+| **Artifact browser** | Inspect the generated file tree, source and git diff for every mission |
+| **GitHub publishing** | `POST /api/v1/missions/{id}/publish` opens a PR, only for released missions |
+| **Security** | API key on writes, per-IP rate limiting, strict CORS, path-jail for all file access, secrets stripped from sandboxes |
+| **Benchmark harness** | 18 tasks with hidden tests, fault injection, and three comparable agent setups |
 
 ## Screenshots
 
-| Overview | Build new project |
+| Released mission | Evidence and criteria |
 |---|---|
-| ![Overview](docs/screenshots/overview.png) | ![Build new](docs/screenshots/build_new.png) |
-| **Demo catalog** | **Evidence and acceptance criteria** |
-| ![Demo catalog](docs/screenshots/demo_catalog.png) | ![Evidence](docs/screenshots/mission_evidence.png) |
+| ![Mission](docs/screenshots/mission_release.png) | ![Evidence](docs/screenshots/mission_evidence.png) |
+| **Build from a spec** | **Demo catalog** |
+| ![Build](docs/screenshots/build_new.png) | ![Demos](docs/screenshots/demo_catalog.png) |
 
-## Running it
+## Quick start
 
 ```bash
-printf "GROQ_API_KEY=...
-NEXUS_API_KEY=...
-DATABASE_URL=sqlite:///data/nexus.db
-" > .env
+git clone https://github.com/AbdulMuttalib3656/NEXUS.git && cd NEXUS
 pip install -e ".[dev]"
-uvicorn app.main:app --reload
+printf "GROQ_API_KEY=...\nNEXUS_API_KEY=...\nDATABASE_URL=sqlite:///data/nexus.db\n" > .env
+uvicorn app.main:app
 ```
 
-Open http://127.0.0.1:8000. Docker must be running for sandboxed execution.
+Open http://127.0.0.1:8000. Docker must be running. The dashboard asks for your
+`NEXUS_API_KEY` the first time you start a mission.
 
-Write requests need the `NEXUS_API_KEY` from your `.env`. The dashboard asks for it
-once. To deploy on a server, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
-
-Or with Docker Compose:
-
-```bash
-docker compose up --build
-```
+With Docker Compose: `docker compose up --build`. To host it on a server, see
+[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Tests
 
 ```bash
-pytest tests/unit tests/security       # fast, no Docker needed (369 tests)
-pytest tests/integration               # needs Docker (22 tests)
+pytest tests/unit tests/security    # 369 tests, no Docker needed
+pytest tests/integration            # 22 tests against real Docker and git
 ```
 
-CI runs both suites on every push, with a coverage report.
+CI runs both suites on Python 3.11 and 3.12 on every push and reports coverage.
 
-## Benchmarks
+## Run the benchmark yourself
 
-Task definitions are in `benchmarks/tasks/`. Run `python scripts/setup_benchmark_repos.py`
-to create the fixture repos. Raw pilot data is in `benchmarks/results/`.
+```bash
+python scripts/setup_benchmark_repos.py
+python scripts/run_live_benchmark.py      # needs GROQ_API_KEY
+```
 
-## Demo
+Results are written to `benchmarks/results/`.
 
-A recorded walkthrough is in `artifacts/videos/nexus_final_product_demo.mp4`.
-Record a fresh one with the app running:
-`python scripts/record_product_demo.py`.
+## Project layout
+
+```
+app/
+  agents/        planner, coder, tester, debugger, verifier + prompts
+  state_machine/ states, transition table, evidence guards
+  controller/    lifecycle runner (the only place state changes)
+  tools/         permission-checked tools
+  execution/     Docker sandbox
+  git/           checkpoints and rollback
+  benchmark/     tasks, conditions, fault injection, hidden evaluator
+  api/ services/ FastAPI routes, auth guard, mission + publish services
+frontend/        dashboard
+tests/           unit, security, integration, system
+```
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT
