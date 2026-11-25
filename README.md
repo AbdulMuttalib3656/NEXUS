@@ -125,7 +125,7 @@ CI runs both suites on Python 3.11 and 3.12 on every push and reports coverage.
 
 ```bash
 python scripts/setup_benchmark_repos.py
-python scripts/run_live_benchmark.py      # needs GROQ_API_KEY
+python scripts/run_nexus_benchmark.py     # needs GROQ_API_KEY; resumable
 ```
 
 Results are written to `benchmarks/results/`.
