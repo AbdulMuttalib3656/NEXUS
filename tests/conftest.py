@@ -1,4 +1,9 @@
-"""Shared test setup: every TestClient sends the configured API key."""
+"""Shared test setup: isolated data dir, and every TestClient sends the API key."""
+
+import os
+import tempfile
+
+os.environ.setdefault("NEXUS_DATA_DIR", tempfile.mkdtemp(prefix="nexus-test-"))
 
 from fastapi.testclient import TestClient
 

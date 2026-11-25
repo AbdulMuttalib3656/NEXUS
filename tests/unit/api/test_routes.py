@@ -122,3 +122,15 @@ def test_mission_lifecycle_api(client, tmp_path):
     # 7. Verify 404
     res_404 = client.get(f"/api/v1/missions/{mission_id}")
     assert res_404.status_code == 404
+
+
+def test_stale_running_missions_marked_interrupted(tmp_path):
+    from app.persistence.mission_repository import MissionRepository
+
+    repo = MissionRepository(tmp_path)
+    repo.save({"mission_id": "m-1", "status": "running", "current_state": "TEST"})
+    repo.save({"mission_id": "m-2", "status": "completed", "current_state": "RELEASE"})
+    assert repo.mark_interrupted() == 1
+    assert repo.get("m-1")["status"] == "interrupted"
+    assert repo.get("m-1")["current_state"] == "TEST"
+    assert repo.get("m-2")["status"] == "completed"

@@ -32,6 +32,13 @@ app.add_middleware(
 )
 app.add_middleware(ApiGuardMiddleware)
 
+
+@app.on_event("startup")
+def _recover_interrupted_missions() -> None:
+    from app.persistence.mission_repository import MissionRepository
+
+    MissionRepository().mark_interrupted()
+
 # Register API routes
 app.include_router(api_router)
 

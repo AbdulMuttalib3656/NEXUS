@@ -17,7 +17,9 @@ from typing import Any
 class MissionRepository:
     """JSON file-backed mission repository with atomic write operations."""
 
-    def __init__(self, storage_dir: str | Path = "data/missions") -> None:
+    def __init__(self, storage_dir: str | Path | None = None) -> None:
+        if storage_dir is None:
+            storage_dir = Path(os.getenv("NEXUS_DATA_DIR", "data")) / "missions"
         self.storage_dir = Path(storage_dir)
         self.storage_dir.mkdir(parents=True, exist_ok=True)
 
@@ -98,3 +100,19 @@ class MissionRepository:
             dest.unlink()
             return True
         return False
+
+    def mark_interrupted(self) -> int:
+        """Flag missions left 'running' by a previous process.
+
+        Called once at startup: nothing can still be executing them, so leaving
+        them as 'running' would show ghost missions forever. The lifecycle state
+        is left as-is so the record still shows where the mission stopped.
+        """
+        count = 0
+        for record in self.list_all():
+            if record.get("status") == "running":
+                record["status"] = "interrupted"
+                record["latest_action"] = "Server stopped before the mission finished"
+                self.save(record)
+                count += 1
+        return count
