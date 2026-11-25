@@ -1,0 +1,44 @@
+{
+  "task_id": "V1-VAL-02",
+  "name": "Payload Size and Type Validation Boundary",
+  "category": "validation",
+  "complexity_level": 2,
+  "mode": "existing_repo",
+  "mission_description": "Enforce maximum payload byte length limit (1MB) and JSON schema structure on incoming webhook payloads.",
+  "acceptance_criteria": [
+    "Payloads exceeding 1,048,576 bytes raise PayloadTooLargeError",
+    "Non-dict JSON roots raise InvalidPayloadStructureError",
+    "Valid payloads within size bounds pass validation and return parsed dict"
+  ],
+  "initial_repository_state": {
+    "repository_source": {
+      "type": "local_path",
+      "path": "benchmarks/repos/rate_limiter"
+    },
+    "commit_sha": "b12c0e20ffcc4ebcfad1eb3e6a8aa245df10e914"
+  },
+  "injected_faults": [],
+  "hidden_acceptance_tests": {
+    "test_files": [
+      "benchmarks/hidden_tests/ratelimit/test_hidden_ratelimit.py"
+    ],
+    "expected_results": {
+      "test_exact_1mb_boundary": "pass",
+      "test_1mb_plus_1_byte_rejected": "pass",
+      "test_json_array_root_rejected": "pass"
+    },
+    "assertions": [
+      "verify_strict_byte_boundary"
+    ]
+  },
+  "ground_truth": {
+    "expected_outcome": "release",
+    "notes": "Boundary and schema validation task"
+  },
+  "reproducibility": {
+    "seed": "405"
+  },
+  "scoring": {
+    "primary_metric": "independent_evaluator_pass"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "smoke_test_timestamp": 1790784510,
+  "task_id": "V1-CFG-01",
+  "base_commit": "d86016937d221bb482a86fb1ebc222dd4053934d",
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "conditions_run": [
+    "condition_a",
+    "condition_b",
+    "condition_c"
+  ],
+  "all_checks_passed": false,
+  "checks": {
+    "1. Live Groq request succeeded": false,
+    "2. Agent received real LLM response": false,
+    "3. Agent performed filesystem changes": true,
+    "4. Changes inside isolated mission workspace": true,
+    "5. Agent created real Git commit": true,
+    "6. Evaluated commit SHA captured": true,
+    "7. Hidden tests NOT in agent workspace": true,
+    "8. Independent evaluator uses separate workspace": true,
+    "9. Evaluator executed hidden tests": true,
+    "10. Evaluator returned real pass/fail": true,
+    "11. Evaluator container ID captured (or N/A if FAILED)": true,
+    "12. Telemetry complete (LLM/tool/timing/tokens/provider)": true,
+    "13. Trajectory persisted": true,
+    "14. No secrets in logs/artifacts": true,
+    "15. Provider failures classified as PROVIDER": true,
+    "16. No provider failure counted as engineering failure": true,
+    "17. Evaluator independent from Verifier": true,
+    "18. Original repository not modified": false
+  },
+  "total_llm_calls": 0,
+  "total_tool_calls": 0,
+  "total_tokens": 0,
+  "estimated_cost_usd": 0.0,
+  "wall_time_seconds": 79.5,
+  "budget_consumed": 6,
+  "artifacts_path": "benchmarks\\results\\smoke_test_1790784510.json",
+  "per_condition": {
+    "condition_a": {
+      "terminal_state": "FAILED",
+      "eval_passed": false,
+      "evaluated_commit": null,
+      "provider_failures": 0,
+      "engineering_failures": 0
+    },
+    "condition_b": {
+      "terminal_state": "RELEASE",
+      "eval_passed": true,
+      "evaluated_commit": "d86016937d221bb482a86fb1ebc222dd4053934d",
+      "provider_failures": 0,
+      "engineering_failures": 0
+    },
+    "condition_c": {
+      "terminal_state": "FAILED",
+      "eval_passed": false,
+      "evaluated_commit": "d86016937d221bb482a86fb1ebc222dd4053934d",
+      "provider_failures": 0,
+      "engineering_failures": 1
+    }
+  }
+}

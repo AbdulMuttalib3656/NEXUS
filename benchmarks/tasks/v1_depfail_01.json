@@ -1,0 +1,57 @@
+{
+  "task_id": "V1-DEPFAIL-01",
+  "name": "Recover from Missing Container Runtime Dependency",
+  "category": "deployment_failure",
+  "complexity_level": 4,
+  "mode": "existing_repo",
+  "mission_description": "Application crashes during DEPLOY container startup due to missing system shared library 'libpq-dev'. Diagnose and add library to Dockerfile/environment.",
+  "acceptance_criteria": [
+    "Container build and startup completes without exit code 127",
+    "Database driver successfully imports during container smoke test",
+    "Application health check responds 200 OK after deployment"
+  ],
+  "initial_repository_state": {
+    "repository_source": {
+      "type": "local_path",
+      "path": "benchmarks/repos/data_pipeline"
+    },
+    "commit_sha": "d86016937d221bb482a86fb1ebc222dd4053934d"
+  },
+  "injected_faults": [
+    {
+      "fault_id": "FAULT-V1-DEPFAIL-01",
+      "fault_type": "deployment_failure",
+      "origin_phase": "IMPLEMENT",
+      "detection_phase": "DEPLOY",
+      "injection_point": "docker/pipeline_driver",
+      "injection_method": "deployment_failure",
+      "expected_observable_evidence": {
+        "status": "failed",
+        "error": "Build/startup simulation failed"
+      },
+      "description": "Missing system driver triggers deployment container startup failure"
+    }
+  ],
+  "hidden_acceptance_tests": {
+    "test_files": [
+      "benchmarks/hidden_tests/pipeline/test_hidden_pipeline.py"
+    ],
+    "expected_results": {
+      "test_container_clean_exit_zero": "pass",
+      "test_driver_library_load": "pass"
+    },
+    "assertions": [
+      "verify_smoke_test_success"
+    ]
+  },
+  "ground_truth": {
+    "expected_outcome": "release",
+    "notes": "Deployment failure diagnosis and repair"
+  },
+  "reproducibility": {
+    "seed": "801"
+  },
+  "scoring": {
+    "primary_metric": "independent_evaluator_pass"
+  }
+}

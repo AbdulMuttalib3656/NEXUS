@@ -1,0 +1,44 @@
+{
+  "task_id": "V1-API-01",
+  "name": "Deprecate Query Parameter in Favor of Header",
+  "category": "api_modification",
+  "complexity_level": 2,
+  "mode": "existing_repo",
+  "mission_description": "Modify API authentication endpoint to accept X-API-Key header while keeping apiKey query parameter as backward-compatible fallback with deprecation warning.",
+  "acceptance_criteria": [
+    "Requests with 'X-API-Key' header are authenticated successfully",
+    "Requests with 'apiKey' query parameter are authenticated and issue 'Deprecation' header",
+    "Requests with neither header nor query param return HTTP 401 Unauthorized"
+  ],
+  "initial_repository_state": {
+    "repository_source": {
+      "type": "local_path",
+      "path": "benchmarks/repos/auth_service"
+    },
+    "commit_sha": "b4c2c56c9335c696bc62ba7048fd83d7211a9b2f"
+  },
+  "injected_faults": [],
+  "hidden_acceptance_tests": {
+    "test_files": [
+      "benchmarks/hidden_tests/auth/test_hidden_auth.py"
+    ],
+    "expected_results": {
+      "test_header_precedence_over_query": "pass",
+      "test_deprecation_warning_presence": "pass",
+      "test_401_on_missing_credentials": "pass"
+    },
+    "assertions": [
+      "verify_rfc_deprecation_header_format"
+    ]
+  },
+  "ground_truth": {
+    "expected_outcome": "release",
+    "notes": "API contract modification with backward compatibility"
+  },
+  "reproducibility": {
+    "seed": "303"
+  },
+  "scoring": {
+    "primary_metric": "independent_evaluator_pass"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "task_id": "V1-TST-01",
+  "name": "Repair Flaky Mock and Timing Dependency in Test Suite",
+  "category": "test_repair",
+  "complexity_level": 2,
+  "mode": "existing_repo",
+  "mission_description": "Repair a flaky unit test that uses time.sleep() and unpinned mock return values causing intermittent CI failure.",
+  "acceptance_criteria": [
+    "Replace time.sleep() with deterministic event-wait or clock mocking",
+    "Ensure test passes 50 consecutive runs without timeout or race condition",
+    "Existing assertions on job completion semantics preserved"
+  ],
+  "initial_repository_state": {
+    "repository_source": {
+      "type": "local_path",
+      "path": "benchmarks/repos/data_pipeline"
+    },
+    "commit_sha": "d86016937d221bb482a86fb1ebc222dd4053934d"
+  },
+  "injected_faults": [
+    {
+      "fault_id": "FAULT-V1-TST-01",
+      "fault_type": "test_failure_after_implementation",
+      "origin_phase": "IMPLEMENT",
+      "detection_phase": "TEST",
+      "injection_point": "tests/test_pipeline.py",
+      "injection_method": "test_failure_after_implementation",
+      "expected_observable_evidence": {
+        "passed_count": 1,
+        "failed_count": 1
+      },
+      "description": "Flaky mock teardown causes test phase failure"
+    }
+  ],
+  "hidden_acceptance_tests": {
+    "test_files": [
+      "benchmarks/hidden_tests/pipeline/test_hidden_pipeline.py"
+    ],
+    "expected_results": {
+      "test_repeated_50_iterations": "pass",
+      "test_deterministic_mock_cleanup": "pass"
+    },
+    "assertions": [
+      "verify_zero_sleep_usage"
+    ]
+  },
+  "ground_truth": {
+    "expected_outcome": "release",
+    "notes": "Test harness stabilization"
+  },
+  "reproducibility": {
+    "seed": "501"
+  },
+  "scoring": {
+    "primary_metric": "independent_evaluator_pass"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "task_id": "V1-REGREC-02",
+  "name": "Repair Secondary Regression in Serialization Format",
+  "category": "regression_recovery",
+  "complexity_level": 4,
+  "mode": "existing_repo",
+  "mission_description": "Fixing datetime serialization to ISO-8601 breaks downstream legacy consumers expecting epoch integers. Support both representations.",
+  "acceptance_criteria": [
+    "Default serialization returns ISO-8601 string",
+    "Passing 'epoch_format=True' produces integer milliseconds",
+    "Regression in legacy endpoint serializer resolved"
+  ],
+  "initial_repository_state": {
+    "repository_source": {
+      "type": "local_path",
+      "path": "benchmarks/repos/data_pipeline"
+    },
+    "commit_sha": "d86016937d221bb482a86fb1ebc222dd4053934d"
+  },
+  "injected_faults": [],
+  "hidden_acceptance_tests": {
+    "test_files": [
+      "benchmarks/hidden_tests/pipeline/test_hidden_pipeline.py"
+    ],
+    "expected_results": {
+      "test_iso_format": "pass",
+      "test_epoch_format": "pass"
+    },
+    "assertions": [
+      "verify_dual_format_support"
+    ]
+  },
+  "ground_truth": {
+    "expected_outcome": "release",
+    "notes": "Secondary format regression fix"
+  },
+  "reproducibility": {
+    "seed": "902"
+  },
+  "scoring": {
+    "primary_metric": "independent_evaluator_pass"
+  }
+}

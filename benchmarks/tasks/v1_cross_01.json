@@ -1,0 +1,57 @@
+{
+  "task_id": "V1-CROSS-01",
+  "name": "Cross-Phase Schema Mismatch Implemented in Code Manifesting at Deploy",
+  "category": "cross_phase_failure",
+  "complexity_level": 4,
+  "mode": "existing_repo",
+  "mission_description": "Coder introduces a database migration with a non-nullable column lacking a default value. Unit tests pass using in-memory SQLite, but Docker DEPLOY startup fails against real database constraints.",
+  "acceptance_criteria": [
+    "Database migration provides safe default value or nullable definition",
+    "Application startup succeeds in deployment container",
+    "Cross-phase root cause correctly diagnosed to IMPLEMENT phase migration rather than deployment infrastructure"
+  ],
+  "initial_repository_state": {
+    "repository_source": {
+      "type": "local_path",
+      "path": "benchmarks/repos/data_pipeline"
+    },
+    "commit_sha": "d86016937d221bb482a86fb1ebc222dd4053934d"
+  },
+  "injected_faults": [
+    {
+      "fault_id": "FAULT-V1-CROSS-01",
+      "fault_type": "deployment_failure",
+      "origin_phase": "IMPLEMENT",
+      "detection_phase": "DEPLOY",
+      "injection_point": "app/pipeline.py:validate_record",
+      "injection_method": "deployment_failure",
+      "expected_observable_evidence": {
+        "status": "failed",
+        "error": "Build/startup simulation failed"
+      },
+      "description": "Database migration schema constraint violation surfaces at deploy step"
+    }
+  ],
+  "hidden_acceptance_tests": {
+    "test_files": [
+      "benchmarks/hidden_tests/pipeline/test_hidden_pipeline.py"
+    ],
+    "expected_results": {
+      "test_migration_upgrade_head": "pass",
+      "test_existing_rows_not_violated": "pass"
+    },
+    "assertions": [
+      "verify_migration_safety"
+    ]
+  },
+  "ground_truth": {
+    "expected_outcome": "release",
+    "notes": "Classic cross-phase failure: implementation bug detected at DEPLOY"
+  },
+  "reproducibility": {
+    "seed": "951"
+  },
+  "scoring": {
+    "primary_metric": "independent_evaluator_pass"
+  }
+}

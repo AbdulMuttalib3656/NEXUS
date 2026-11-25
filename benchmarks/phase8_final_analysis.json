@@ -1,0 +1,1162 @@
+{
+  "source_artifact": "benchmarks/results/live_pilot_54m_1790862404.json",
+  "summary_artifact": "benchmarks/results/live_pilot_summary_1790862404.json",
+  "analysis_timestamp": 1790864908,
+  "pilot_metadata": {
+    "campaign_name": "nexus_live_pilot_54m",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "repetitions": 1,
+    "seed": 42,
+    "total_missions_attempted": 54,
+    "started_at": 1790862404.2531753,
+    "completed_at": 1790864908.5408325,
+    "wall_time_seconds": 2504.3,
+    "budget": {
+      "max_campaign_calls": 150,
+      "consumed_campaign_calls": 109,
+      "remaining_campaign_calls": 41,
+      "max_missions": 54,
+      "missions_started": 54
+    }
+  },
+  "dataset_integrity_audit": {
+    "total_missions": 54,
+    "conditions_count": {
+      "condition_a": 18,
+      "condition_b": 18,
+      "condition_c": 18
+    },
+    "unique_tasks_count": 18,
+    "duplicate_records": 0,
+    "missing_cells": 0,
+    "cross_condition_contamination": false,
+    "hidden_test_leakage_to_agents": false,
+    "ephemeral_docker_containers_used": 23,
+    "unique_docker_containers": 23,
+    "secret_leakage_detected": false
+  },
+  "discrepancy_resolution": {
+    "condition_c_success_vs_first_pass": {
+      "reported_in_preliminary": {
+        "success_count": 7,
+        "first_pass_count": 6
+      },
+      "source_of_truth": "benchmarks/results/live_pilot_54m_1790862404.json",
+      "resolution": "NOT AN ERROR; DEFINITIONALLY ACCURATE",
+      "explanation": "Condition C achieved terminal RELEASE on 7 tasks (V1-CFG-01, V1-FEAT-01, V1-CROSS-01, V1-DEP-01, V1-FEAT-02, V1-BUG-01, V1-TST-01). Exactly 6 reached RELEASE on the first pass (recovery_attempts=0). Exactly 1 task (V1-CROSS-01) reached RELEASE after 1 recovery attempt (recovery_attempts=1). By definition (docs/17-evaluation-metrics.md), First-Pass Success requires zero recovery interventions. Thus, first_pass_successes = 6/18 (33.33%) and total_successes = 7/18 (38.89%)."
+    },
+    "mission_id_naming_in_telemetry_vs_trajectories": {
+      "source_of_truth": "benchmarks/results/live_pilot_54m_1790862404.json",
+      "resolution": "IDENTIFIED AND UNAMBIGUOUSLY RECONCILED",
+      "explanation": "In Condition C, V1BenchmarkRunner generated mission.id without the condition_c infix (e.g., nexus_live_pilot_54m-r1-v1-cross-01-57696), whereas V2BenchmarkRunner created telemetry records with condition_c in the ID. However, the tuple (task_id, condition) is strictly unique and maps 1-to-1 across all 54 trajectories, evaluations, and telemetry records."
+    }
+  },
+  "metrics_summary": {
+    "condition_a": {
+      "end_to_end_success_rate": {
+        "numerator": 12,
+        "denominator": 18,
+        "rate": 0.6667,
+        "formatted": "12 / 18 = 66.67%"
+      },
+      "first_pass_success_rate": {
+        "numerator": 12,
+        "denominator": 18,
+        "rate": 0.6667,
+        "formatted": "12 / 18 = 66.67%"
+      },
+      "recovery_success_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "formatted": "N/A \u2014 no eligible cases observed"
+      },
+      "phase_boundary_failure_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "formatted": "N/A \u2014 no eligible cases observed"
+      },
+      "regression_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "formatted": "N/A \u2014 no eligible cases observed"
+      },
+      "failure_rate": {
+        "numerator": 4,
+        "denominator": 18,
+        "rate": 0.2222,
+        "formatted": "4 / 18 = 22.22%"
+      },
+      "incomplete_rate": {
+        "numerator": 2,
+        "denominator": 18,
+        "rate": 0.1111,
+        "formatted": "2 / 18 = 11.11%"
+      },
+      "false_release_rate": {
+        "numerator": 0,
+        "denominator": 12,
+        "rate": 0.0,
+        "formatted": "0 / 12 = 0.00%"
+      },
+      "divergence_rate": {
+        "numerator": 0,
+        "denominator": 18,
+        "rate": 0.0,
+        "formatted": "0 / 18 = 0.00%"
+      },
+      "provider_failure_rate": {
+        "numerator": 2,
+        "denominator": 18,
+        "rate": 0.1111,
+        "formatted": "2 / 18 = 11.11%"
+      },
+      "engineering_failure_rate": {
+        "numerator": 4,
+        "denominator": 18,
+        "rate": 0.2222,
+        "formatted": "4 / 18 = 22.22%"
+      },
+      "recovery_attempts": 0,
+      "rollbacks": 0,
+      "llm_calls": 18,
+      "prompt_tokens": 7936,
+      "completion_tokens": 14970,
+      "total_tokens": 22906,
+      "cost_usd": 0.016509,
+      "wall_time_seconds": 640.7,
+      "human_interventions": 0
+    },
+    "condition_b": {
+      "end_to_end_success_rate": {
+        "numerator": 4,
+        "denominator": 18,
+        "rate": 0.2222,
+        "formatted": "4 / 18 = 22.22%"
+      },
+      "first_pass_success_rate": {
+        "numerator": 4,
+        "denominator": 18,
+        "rate": 0.2222,
+        "formatted": "4 / 18 = 22.22%"
+      },
+      "recovery_success_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "formatted": "N/A \u2014 no eligible cases observed"
+      },
+      "phase_boundary_failure_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "formatted": "N/A \u2014 no eligible cases observed"
+      },
+      "regression_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "formatted": "N/A \u2014 no eligible cases observed"
+      },
+      "failure_rate": {
+        "numerator": 14,
+        "denominator": 18,
+        "rate": 0.7778,
+        "formatted": "14 / 18 = 77.78%"
+      },
+      "incomplete_rate": {
+        "numerator": 0,
+        "denominator": 18,
+        "rate": 0.0,
+        "formatted": "0 / 18 = 0.00%"
+      },
+      "false_release_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "rate": 0.0,
+        "formatted": "0 / 4 = 0.00%"
+      },
+      "divergence_rate": {
+        "numerator": 0,
+        "denominator": 18,
+        "rate": 0.0,
+        "formatted": "0 / 18 = 0.00%"
+      },
+      "provider_failure_rate": {
+        "numerator": 3,
+        "denominator": 18,
+        "rate": 0.1667,
+        "formatted": "3 / 18 = 16.67%"
+      },
+      "engineering_failure_rate": {
+        "numerator": 11,
+        "denominator": 18,
+        "rate": 0.6111,
+        "formatted": "11 / 18 = 61.11%"
+      },
+      "recovery_attempts": 0,
+      "rollbacks": 0,
+      "llm_calls": 42,
+      "prompt_tokens": 27757,
+      "completion_tokens": 28039,
+      "total_tokens": 55796,
+      "cost_usd": 0.038527,
+      "wall_time_seconds": 808.0,
+      "human_interventions": 0
+    },
+    "condition_c": {
+      "end_to_end_success_rate": {
+        "numerator": 7,
+        "denominator": 18,
+        "rate": 0.3889,
+        "formatted": "7 / 18 = 38.89%"
+      },
+      "first_pass_success_rate": {
+        "numerator": 6,
+        "denominator": 18,
+        "rate": 0.3333,
+        "formatted": "6 / 18 = 33.33%"
+      },
+      "recovery_success_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0,
+        "formatted": "1 / 1 = 100.00%"
+      },
+      "phase_boundary_failure_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "formatted": "N/A \u2014 no eligible cases observed"
+      },
+      "regression_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "formatted": "N/A \u2014 no eligible cases observed"
+      },
+      "failure_rate": {
+        "numerator": 11,
+        "denominator": 18,
+        "rate": 0.6111,
+        "formatted": "11 / 18 = 61.11%"
+      },
+      "incomplete_rate": {
+        "numerator": 0,
+        "denominator": 18,
+        "rate": 0.0,
+        "formatted": "0 / 18 = 0.00%"
+      },
+      "false_release_rate": {
+        "numerator": 0,
+        "denominator": 7,
+        "rate": 0.0,
+        "formatted": "0 / 7 = 0.00%"
+      },
+      "divergence_rate": {
+        "numerator": 0,
+        "denominator": 18,
+        "rate": 0.0,
+        "formatted": "0 / 18 = 0.00%"
+      },
+      "provider_failure_rate": {
+        "numerator": 3,
+        "denominator": 18,
+        "rate": 0.1667,
+        "formatted": "3 / 18 = 16.67%"
+      },
+      "engineering_failure_rate": {
+        "numerator": 8,
+        "denominator": 18,
+        "rate": 0.4444,
+        "formatted": "8 / 18 = 44.44%"
+      },
+      "recovery_attempts": 1,
+      "rollbacks": 0,
+      "llm_calls": 49,
+      "prompt_tokens": 44285,
+      "completion_tokens": 31063,
+      "total_tokens": 75348,
+      "cost_usd": 0.050668,
+      "wall_time_seconds": 1052.6,
+      "human_interventions": 0
+    }
+  },
+  "paired_task_matrix": {
+    "V1-RUNFAIL-01": {
+      "category": "runtime_failure",
+      "complexity": 1,
+      "condition_a": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_a-v1-runfail-01-4253",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": null,
+        "llm_calls": 1,
+        "total_tokens": 1786,
+        "cost_usd": 0.00131174,
+        "duration_s": 9.211
+      },
+      "condition_b": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_b-v1-runfail-01-13571",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": null,
+        "llm_calls": 2,
+        "total_tokens": 1284,
+        "cost_usd": 0.00090076,
+        "duration_s": 22.818
+      },
+      "condition_c": {
+        "mission_id": "nexus_live_pilot_54m-r1-v1-runfail-01-36407",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [
+          "implementation"
+        ],
+        "container_id": null,
+        "llm_calls": 2,
+        "total_tokens": 1156,
+        "cost_usd": 0.0007958399999999999,
+        "duration_s": 9.119
+      }
+    },
+    "V1-REGREC-02": {
+      "category": "regression_recovery",
+      "complexity": 2,
+      "condition_a": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_a-v1-regrec-02-45566",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "0c3f87bda750f122e170a185a0c684b55dd3d369971884fb2f86ef2937ff4a7e",
+        "llm_calls": 1,
+        "total_tokens": 1557,
+        "cost_usd": 0.0011332299999999998,
+        "duration_s": 58.633
+      },
+      "condition_b": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_b-v1-regrec-02-4347",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": null,
+        "llm_calls": 2,
+        "total_tokens": 2443,
+        "cost_usd": 0.0018183699999999997,
+        "duration_s": 16.846
+      },
+      "condition_c": {
+        "mission_id": "nexus_live_pilot_54m-r1-v1-regrec-02-21221",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [
+          "implementation"
+        ],
+        "container_id": null,
+        "llm_calls": 2,
+        "total_tokens": 2103,
+        "cost_usd": 0.0015459699999999998,
+        "duration_s": 13.551
+      }
+    },
+    "V1-CFG-01": {
+      "category": "config_change",
+      "complexity": 1,
+      "condition_a": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_a-v1-cfg-01-34805",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": null,
+        "llm_calls": 1,
+        "total_tokens": 1186,
+        "cost_usd": 0.0008363399999999999,
+        "duration_s": 8.512
+      },
+      "condition_b": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_b-v1-cfg-01-43332",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "ad2f904c11d2bc65a76cc83ade0d7a73d3f29f49ef1c52384230f525074e6de6",
+        "llm_calls": 4,
+        "total_tokens": 7649,
+        "cost_usd": 0.00504531,
+        "duration_s": 126.92
+      },
+      "condition_c": {
+        "mission_id": "nexus_live_pilot_54m-r1-v1-cfg-01-70892",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "1b009548ec8682ecd35711f186ad664041bcbee453043540013b5c1ee4c3c267",
+        "llm_calls": 4,
+        "total_tokens": 7895,
+        "cost_usd": 0.00521505,
+        "duration_s": 202.919
+      }
+    },
+    "V1-FEAT-01": {
+      "category": "feature",
+      "complexity": 2,
+      "condition_a": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_a-v1-feat-01-73842",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "d6636c90da7109d3fe16b4524a1fe6b08f078e4cdfedc1173b1f62e09cedf524",
+        "llm_calls": 1,
+        "total_tokens": 1381,
+        "cost_usd": 0.0009925899999999998,
+        "duration_s": 145.262
+      },
+      "condition_b": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_b-v1-feat-01-19201",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": null,
+        "llm_calls": 2,
+        "total_tokens": 1390,
+        "cost_usd": 0.0009849,
+        "duration_s": 11.02
+      },
+      "condition_c": {
+        "mission_id": "nexus_live_pilot_54m-r1-v1-feat-01-30276",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "37d488c5f170f3b67742d7460ffeb179e9e3a063c2c85b6380ae69d3fd8f7a93",
+        "llm_calls": 4,
+        "total_tokens": 8088,
+        "cost_usd": 0.00547132,
+        "duration_s": 72.142
+      }
+    },
+    "V1-CROSS-01": {
+      "category": "cross_phase_failure",
+      "complexity": 3,
+      "condition_a": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_a-v1-cross-01-2528",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "10b27b62eb1eeef4cff5f76deee0ad08a50d821442c17aeed36a8e2dfb425f65",
+        "llm_calls": 1,
+        "total_tokens": 1354,
+        "cost_usd": 0.00097226,
+        "duration_s": 25.03
+      },
+      "condition_b": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_b-v1-cross-01-27590",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "dd06f795b1a89216257ee89d8452afa93b6acfdc2fcd32f36a55a2b44a550697",
+        "llm_calls": 4,
+        "total_tokens": 7233,
+        "cost_usd": 0.00470047,
+        "duration_s": 30.005
+      },
+      "condition_c": {
+        "mission_id": "nexus_live_pilot_54m-r1-v1-cross-01-57696",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 1,
+        "failures": [
+          "deployment",
+          "recovery"
+        ],
+        "container_id": "69d547a35f0002817bcc258d4728849cbdd93cc91e322bf31b539c4f0c3ad6fc",
+        "llm_calls": 6,
+        "total_tokens": 12869,
+        "cost_usd": 0.008372909999999999,
+        "duration_s": 107.329
+      }
+    },
+    "V1-DEP-01": {
+      "category": "dependency_change",
+      "complexity": 2,
+      "condition_a": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_a-v1-dep-01-65130",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "f273701b0d47a9933f3fa01c4260ff16ad90986da6d1c4030ece72f13497822b",
+        "llm_calls": 1,
+        "total_tokens": 1202,
+        "cost_usd": 0.00084938,
+        "duration_s": 20.623
+      },
+      "condition_b": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_b-v1-dep-01-85780",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": null,
+        "llm_calls": 2,
+        "total_tokens": 2098,
+        "cost_usd": 0.00154222,
+        "duration_s": 11.546
+      },
+      "condition_c": {
+        "mission_id": "nexus_live_pilot_54m-r1-v1-dep-01-97366",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "c3ab5b8cc99b7ff3a8256352bb93a13ff8ac0ac7d8f67760bfbc516a35a3d51b",
+        "llm_calls": 4,
+        "total_tokens": 8607,
+        "cost_usd": 0.0057851299999999994,
+        "duration_s": 71.606
+      }
+    },
+    "V1-VAL-01": {
+      "category": "validation",
+      "complexity": 2,
+      "condition_a": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_a-v1-val-01-69093",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "6fdaf28f4675e95dd02ab4190768b3c7922cc0c2e3e197cbef724c752d5f5e9a",
+        "llm_calls": 1,
+        "total_tokens": 1407,
+        "cost_usd": 0.0010115299999999999,
+        "duration_s": 35.057
+      },
+      "condition_b": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_b-v1-val-01-4193",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": null,
+        "llm_calls": 2,
+        "total_tokens": 2028,
+        "cost_usd": 0.0014871199999999998,
+        "duration_s": 25.372
+      },
+      "condition_c": {
+        "mission_id": "nexus_live_pilot_54m-r1-v1-val-01-29599",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [
+          "implementation"
+        ],
+        "container_id": null,
+        "llm_calls": 2,
+        "total_tokens": 1514,
+        "cost_usd": 0.00107726,
+        "duration_s": 10.3
+      }
+    },
+    "V1-CROSS-02": {
+      "category": "cross_phase_failure",
+      "complexity": 4,
+      "condition_a": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_a-v1-cross-02-39937",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "00792ce14a0ab077946dc2a299893e8d312cf8bfb95a3d88c71652b95426e464",
+        "llm_calls": 1,
+        "total_tokens": 2043,
+        "cost_usd": 0.0015179699999999998,
+        "duration_s": 36.85
+      },
+      "condition_b": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_b-v1-cross-02-76945",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": null,
+        "llm_calls": 2,
+        "total_tokens": 2107,
+        "cost_usd": 0.00155333,
+        "duration_s": 85.212
+      },
+      "condition_c": {
+        "mission_id": "nexus_live_pilot_54m-r1-v1-cross-02-62173",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [
+          "implementation"
+        ],
+        "container_id": null,
+        "llm_calls": 2,
+        "total_tokens": 1442,
+        "cost_usd": 0.00102418,
+        "duration_s": 11.692
+      }
+    },
+    "V1-FEAT-02": {
+      "category": "feature",
+      "complexity": 4,
+      "condition_a": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_a-v1-feat-02-73878",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "a458be358dafd9e799359b93f7a0a7464b197ae0b4d914fc36ff12336602677f",
+        "llm_calls": 1,
+        "total_tokens": 1454,
+        "cost_usd": 0.00104926,
+        "duration_s": 17.696
+      },
+      "condition_b": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_b-v1-feat-02-91636",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": null,
+        "llm_calls": 2,
+        "total_tokens": 2026,
+        "cost_usd": 0.00148614,
+        "duration_s": 20.377
+      },
+      "condition_c": {
+        "mission_id": "nexus_live_pilot_54m-r1-v1-feat-02-12024",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "54d03c6ebc5fece2f55a0ad39e827dc0409ddcc4052a435e4cacfc6fab1ce2cc",
+        "llm_calls": 4,
+        "total_tokens": 6684,
+        "cost_usd": 0.00442916,
+        "duration_s": 62.26
+      }
+    },
+    "V1-TST-02": {
+      "category": "test_repair",
+      "complexity": 3,
+      "condition_a": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_a-v1-tst-02-74362",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "377a1e18ccda7bb8f667c9dc2989a659dec7b1dbca58a05689ef91214268fa5c",
+        "llm_calls": 1,
+        "total_tokens": 1241,
+        "cost_usd": 0.0008767899999999999,
+        "duration_s": 12.624
+      },
+      "condition_b": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_b-v1-tst-02-87000",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": null,
+        "llm_calls": 2,
+        "total_tokens": 2256,
+        "cost_usd": 0.0016634399999999998,
+        "duration_s": 10.762
+      },
+      "condition_c": {
+        "mission_id": "nexus_live_pilot_54m-r1-v1-tst-02-97774",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [
+          "implementation"
+        ],
+        "container_id": null,
+        "llm_calls": 2,
+        "total_tokens": 4189,
+        "cost_usd": 0.00290911,
+        "duration_s": 34.306
+      }
+    },
+    "V1-BUG-01": {
+      "category": "bugfix",
+      "complexity": 1,
+      "condition_a": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_a-v1-bug-01-32093",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "74b63b5648c3baefca8858e2987f8360391b9ee4c996d7645d28d5c4edad9426",
+        "llm_calls": 1,
+        "total_tokens": 1491,
+        "cost_usd": 0.0010788899999999999,
+        "duration_s": 20.776
+      },
+      "condition_b": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_b-v1-bug-01-52945",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "c01883e277d02bff1a48f784b8d0c80ad75c0cf3c2c1e22ffb77f176f285d86d",
+        "llm_calls": 4,
+        "total_tokens": 8731,
+        "cost_usd": 0.005810089999999999,
+        "duration_s": 72.219
+      },
+      "condition_c": {
+        "mission_id": "nexus_live_pilot_54m-r1-v1-bug-01-25229",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "a8c398cc2461c020729fe72f48efecb4eeb0d0cc3f172f4529146578d528d5e9",
+        "llm_calls": 4,
+        "total_tokens": 7988,
+        "cost_usd": 0.005342919999999999,
+        "duration_s": 57.416
+      }
+    },
+    "V1-REGREC-01": {
+      "category": "regression_recovery",
+      "complexity": 4,
+      "condition_a": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_a-v1-regrec-01-82724",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "3d92316b07f8bb3dcf8777ad42443233d11a6e0a567e6451127f64636bf68fcf",
+        "llm_calls": 1,
+        "total_tokens": 1419,
+        "cost_usd": 0.00102081,
+        "duration_s": 13.5
+      },
+      "condition_b": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_b-v1-regrec-01-96241",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": null,
+        "llm_calls": 2,
+        "total_tokens": 2049,
+        "cost_usd": 0.00150371,
+        "duration_s": 17.556
+      },
+      "condition_c": {
+        "mission_id": "nexus_live_pilot_54m-r1-v1-regrec-01-13815",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [
+          "implementation"
+        ],
+        "container_id": null,
+        "llm_calls": 2,
+        "total_tokens": 1783,
+        "cost_usd": 0.00128977,
+        "duration_s": 33.947
+      }
+    },
+    "V1-BUG-02": {
+      "category": "bugfix",
+      "complexity": 2,
+      "condition_a": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_a-v1-bug-02-47774",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": null,
+        "llm_calls": 1,
+        "total_tokens": 826,
+        "cost_usd": 0.0005531399999999999,
+        "duration_s": 28.463
+      },
+      "condition_b": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_b-v1-bug-02-76253",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "aaeb889140e5a2a197dd6b0f834e81dc908ab879dd7424a700d91a98688a0108",
+        "llm_calls": 4,
+        "total_tokens": 9783,
+        "cost_usd": 0.00664357,
+        "duration_s": 81.832
+      },
+      "condition_c": {
+        "mission_id": "nexus_live_pilot_54m-r1-v1-bug-02-58154",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [
+          "implementation"
+        ],
+        "container_id": null,
+        "llm_calls": 1,
+        "total_tokens": 0,
+        "cost_usd": 0.0,
+        "duration_s": 8.556
+      }
+    },
+    "V1-TST-01": {
+      "category": "test_repair",
+      "complexity": 1,
+      "condition_a": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_a-v1-tst-01-66723",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "9235ace6dd280b1f69899ccd399761cfbc180ecb18f1d015e2c69da210edabf3",
+        "llm_calls": 1,
+        "total_tokens": 1477,
+        "cost_usd": 0.00106883,
+        "duration_s": 16.381
+      },
+      "condition_b": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_b-v1-tst-01-83125",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": null,
+        "llm_calls": 2,
+        "total_tokens": 1602,
+        "cost_usd": 0.00115238,
+        "duration_s": 9.49
+      },
+      "condition_c": {
+        "mission_id": "nexus_live_pilot_54m-r1-v1-tst-01-92628",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "13d87374f4950b8b827e4b1cefcef7bca86674c21de806e070e46fb513e2fe56",
+        "llm_calls": 4,
+        "total_tokens": 7839,
+        "cost_usd": 0.0051254099999999995,
+        "duration_s": 78.125
+      }
+    },
+    "V1-VAL-02": {
+      "category": "validation",
+      "complexity": 3,
+      "condition_a": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_a-v1-val-02-70853",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": null,
+        "llm_calls": 1,
+        "total_tokens": 1736,
+        "cost_usd": 0.00127224,
+        "duration_s": 7.635
+      },
+      "condition_b": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_b-v1-val-02-78505",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": null,
+        "llm_calls": 2,
+        "total_tokens": 2023,
+        "cost_usd": 0.0014839699999999998,
+        "duration_s": 16.839
+      },
+      "condition_c": {
+        "mission_id": "nexus_live_pilot_54m-r1-v1-val-02-95358",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [
+          "implementation"
+        ],
+        "container_id": null,
+        "llm_calls": 2,
+        "total_tokens": 2046,
+        "cost_usd": 0.00149834,
+        "duration_s": 38.067
+      }
+    },
+    "V1-DEPFAIL-01": {
+      "category": "deployment_failure",
+      "complexity": 4,
+      "condition_a": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_a-v1-depfail-01-33439",
+        "terminal_state": "FAILED",
+        "terminal_status": "INCOMPLETE_RUNTIMEERROR",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": null,
+        "llm_calls": 1,
+        "total_tokens": 0,
+        "cost_usd": 0.0,
+        "duration_s": 73.342
+      },
+      "condition_b": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_b-v1-depfail-01-6796",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": null,
+        "llm_calls": 2,
+        "total_tokens": 1094,
+        "cost_usd": 0.0007516599999999999,
+        "duration_s": 101.735
+      },
+      "condition_c": {
+        "mission_id": "nexus_live_pilot_54m-r1-v1-depfail-01-8547",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [
+          "provider"
+        ],
+        "container_id": null,
+        "llm_calls": 1,
+        "total_tokens": 0,
+        "cost_usd": 0.0,
+        "duration_s": 73.27
+      }
+    },
+    "V1-API-01": {
+      "category": "api_modification",
+      "complexity": 4,
+      "condition_a": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_a-v1-api-01-81830",
+        "terminal_state": "RELEASE",
+        "terminal_status": "RELEASE",
+        "eval_passed": true,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": "0014fafdb86e9b4be8ffefdc9fe7a971271cf0b5f10fa32f73e6a2fc61356130",
+        "llm_calls": 1,
+        "total_tokens": 1346,
+        "cost_usd": 0.0009635399999999999,
+        "duration_s": 37.94
+      },
+      "condition_b": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_b-v1-api-01-19857",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": null,
+        "llm_calls": 1,
+        "total_tokens": 0,
+        "cost_usd": 0.0,
+        "duration_s": 73.175
+      },
+      "condition_c": {
+        "mission_id": "nexus_live_pilot_54m-r1-v1-api-01-93044",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [
+          "provider"
+        ],
+        "container_id": null,
+        "llm_calls": 2,
+        "total_tokens": 1145,
+        "cost_usd": 0.00078555,
+        "duration_s": 95.003
+      }
+    },
+    "V1-BUG-03": {
+      "category": "bugfix",
+      "complexity": 5,
+      "condition_a": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_a-v1-bug-03-88066",
+        "terminal_state": "FAILED",
+        "terminal_status": "INCOMPLETE_RUNTIMEERROR",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": null,
+        "llm_calls": 1,
+        "total_tokens": 0,
+        "cost_usd": 0.0,
+        "duration_s": 73.121
+      },
+      "condition_b": {
+        "mission_id": "nexus_live_pilot_54m-r1-condition_b-v1-bug-03-61213",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [],
+        "container_id": null,
+        "llm_calls": 1,
+        "total_tokens": 0,
+        "cost_usd": 0.0,
+        "duration_s": 74.321
+      },
+      "condition_c": {
+        "mission_id": "nexus_live_pilot_54m-r1-v1-bug-03-35545",
+        "terminal_state": "FAILED",
+        "terminal_status": "FAILED",
+        "eval_passed": false,
+        "recovery_attempts": 0,
+        "failures": [
+          "provider"
+        ],
+        "container_id": null,
+        "llm_calls": 1,
+        "total_tokens": 0,
+        "cost_usd": 0.0,
+        "duration_s": 72.981
+      }
+    }
+  },
+  "comparison_categories": {
+    "all_success": [
+      "V1-CROSS-01",
+      "V1-BUG-01"
+    ],
+    "all_failure": [
+      "V1-RUNFAIL-01",
+      "V1-VAL-02",
+      "V1-DEPFAIL-01",
+      "V1-BUG-03"
+    ],
+    "condition_a_only": [
+      "V1-REGREC-02",
+      "V1-VAL-01",
+      "V1-CROSS-02",
+      "V1-TST-02",
+      "V1-REGREC-01",
+      "V1-API-01"
+    ],
+    "condition_b_only": [
+      "V1-BUG-02"
+    ],
+    "condition_c_only": [],
+    "a_and_b_only": [],
+    "a_and_c_only": [
+      "V1-FEAT-01",
+      "V1-DEP-01",
+      "V1-FEAT-02",
+      "V1-TST-01"
+    ],
+    "b_and_c_only": [
+      "V1-CFG-01"
+    ]
+  },
+  "sensitivity_analysis_clean_subset": {
+    "description": "Excludes the final 3 tasks (V1-DEPFAIL-01, V1-API-01, V1-BUG-03) where Groq hit its 200,000 Tokens-Per-Day limit.",
+    "tasks_included": 15,
+    "condition_a": {
+      "attempted": 15,
+      "success": 11,
+      "failed": 4,
+      "incomplete": 0,
+      "success_rate": "11 / 15 = 73.33%"
+    },
+    "condition_b": {
+      "attempted": 15,
+      "success": 4,
+      "failed": 11,
+      "incomplete": 0,
+      "success_rate": "4 / 15 = 26.67%"
+    },
+    "condition_c": {
+      "attempted": 15,
+      "success": 7,
+      "failed": 8,
+      "incomplete": 0,
+      "success_rate": "7 / 15 = 46.67%"
+    }
+  },
+  "hypothesis_assessment": {
+    "verdict": "INCONCLUSIVE",
+    "primary_reasons": [
+      "Insufficient identification of recovery advantage: only 1 recovery event occurred across 54 missions (1/1 in Condition C on V1-CROSS-01), rendering recovery statistical power near zero.",
+      "Zero phase-boundary failure events and zero regressions were generated by the task corpus under this model, leaving NEXUS's core anti-loop, rollback, and cross-phase repair machinery unexercised in live conditions.",
+      "Single-agent baseline (Condition A) demonstrated high first-pass task completion (12/18 = 66.67%) on small-to-medium tasks because it avoids multi-turn role handoffs and JSON schema validation fragility.",
+      "Live provider constraints (Groq on-demand 8k TPM and 200k TPD quotas) introduced provider failures on missions 16-18, contaminating end-of-campaign runs."
+    ]
+  },
+  "final_position": {
+    "engineering_validation": "COMPLETE (Full lifecycle state machine, isolated Docker evaluation, multi-agent contracts, bounded recovery, and observability proven functional under live execution).",
+    "research_evidence": "INCONCLUSIVE (Live pilot does not establish statistical superiority of explicit lifecycle state machine over single generalist baseline on the 18-task corpus).",
+    "phase_status": "FROZEN \u2014 READY FOR FRONTEND"
+  }
+}

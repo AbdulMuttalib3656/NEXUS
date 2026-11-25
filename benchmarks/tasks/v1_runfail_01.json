@@ -1,0 +1,57 @@
+{
+  "task_id": "V1-RUNFAIL-01",
+  "name": "Resolve Memory Leak Crashing Service During Observation Window",
+  "category": "runtime_failure",
+  "complexity_level": 4,
+  "mode": "existing_repo",
+  "mission_description": "Application successfully starts, but leaks memory into an unemptied global queue during OBSERVE health probes, crashing the service with OOM.",
+  "acceptance_criteria": [
+    "Clear processed items from global telemetry buffer",
+    "Memory utilization remains stable (< 50MB) across 1,000 health probes",
+    "Service stays alive throughout full 60-second observation window"
+  ],
+  "initial_repository_state": {
+    "repository_source": {
+      "type": "local_path",
+      "path": "benchmarks/repos/rate_limiter"
+    },
+    "commit_sha": "b12c0e20ffcc4ebcfad1eb3e6a8aa245df10e914"
+  },
+  "injected_faults": [
+    {
+      "fault_id": "FAULT-V1-RUNFAIL-01",
+      "fault_type": "runtime_observation_failure",
+      "origin_phase": "IMPLEMENT",
+      "detection_phase": "OBSERVE",
+      "injection_point": "app/limiter.py:requests",
+      "injection_method": "runtime_observation_failure",
+      "expected_observable_evidence": {
+        "stable": false,
+        "error": "Memory leak detected during observation"
+      },
+      "description": "Sliding window unbounded memory retention detected during OBSERVE"
+    }
+  ],
+  "hidden_acceptance_tests": {
+    "test_files": [
+      "benchmarks/hidden_tests/ratelimit/test_hidden_ratelimit.py"
+    ],
+    "expected_results": {
+      "test_bounded_memory_growth": "pass",
+      "test_long_running_stability": "pass"
+    },
+    "assertions": [
+      "verify_memory_under_threshold"
+    ]
+  },
+  "ground_truth": {
+    "expected_outcome": "release",
+    "notes": "Runtime observation failure diagnosis"
+  },
+  "reproducibility": {
+    "seed": "802"
+  },
+  "scoring": {
+    "primary_metric": "independent_evaluator_pass"
+  }
+}

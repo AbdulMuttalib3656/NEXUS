@@ -1,0 +1,57 @@
+{
+  "task_id": "V1-REGREC-01",
+  "name": "Recover from Regression Breaking Existing Token Decoding",
+  "category": "regression_recovery",
+  "complexity_level": 4,
+  "mode": "existing_repo",
+  "mission_description": "A bugfix modifying token expiration calculation inadvertently breaks decoding of existing non-expiring service tokens. Detect and repair regression.",
+  "acceptance_criteria": [
+    "Tokens with explicit 'exp' field are validated against current timestamp",
+    "Tokens without 'exp' (service tokens) remain valid without raising MissingClaimError",
+    "All pre-existing test suite assertions pass in full verification re-run"
+  ],
+  "initial_repository_state": {
+    "repository_source": {
+      "type": "local_path",
+      "path": "benchmarks/repos/auth_service"
+    },
+    "commit_sha": "b4c2c56c9335c696bc62ba7048fd83d7211a9b2f"
+  },
+  "injected_faults": [
+    {
+      "fault_id": "FAULT-V1-REGREC-01",
+      "fault_type": "regression_during_repair",
+      "origin_phase": "REPAIR",
+      "detection_phase": "VERIFY",
+      "injection_point": "app/auth.py:check_credentials",
+      "injection_method": "regression_during_repair",
+      "expected_observable_evidence": {
+        "passed": false,
+        "reason": "regression_detected_across_suite"
+      },
+      "description": "Repair passes originating test but introduces regression caught during full verification"
+    }
+  ],
+  "hidden_acceptance_tests": {
+    "test_files": [
+      "benchmarks/hidden_tests/auth/test_hidden_auth.py"
+    ],
+    "expected_results": {
+      "test_expiring_tokens_validated": "pass",
+      "test_legacy_service_tokens_accepted": "pass"
+    },
+    "assertions": [
+      "verify_full_suite_regression_clean"
+    ]
+  },
+  "ground_truth": {
+    "expected_outcome": "release",
+    "notes": "Regression recovery via Verifier full-suite re-run"
+  },
+  "reproducibility": {
+    "seed": "901"
+  },
+  "scoring": {
+    "primary_metric": "independent_evaluator_pass"
+  }
+}

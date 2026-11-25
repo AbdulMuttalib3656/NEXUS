@@ -1,0 +1,69 @@
+{
+  "task_id": "V1-BUG-03",
+  "name": "Fix Off-By-One Error in Sliding Window Rate Limiter",
+  "category": "bugfix",
+  "complexity_level": 3,
+  "mode": "existing_repo",
+  "mission_description": "The sliding-window rate limiter incorrectly allows one extra request per window due to an off-by-one comparison (using `<` instead of `<=` when checking the window threshold). Under high concurrency this can allow slightly more than the configured rate. Identify the defect, apply the minimal fix, and ensure the existing test suite passes plus the new regression test added by the evaluator.",
+  "acceptance_criteria": [
+    "Off-by-one comparison corrected in the rate limiter logic",
+    "Existing unit tests all pass",
+    "Concurrent load test confirms requests beyond the limit are rejected",
+    "Fix is minimal \u2014 no unnecessary refactoring",
+    "A brief comment explains the fix next to the changed line"
+  ],
+  "initial_repository_state": {
+    "repository_source": {
+      "type": "local_path",
+      "path": "benchmarks/repos/rate_limiter"
+    },
+    "commit_sha": "b12c0e20ffcc4ebcfad1eb3e6a8aa245df10e914"
+  },
+  "injected_faults": [
+    {
+      "fault_id": "FAULT-V1-BUG-03",
+      "fault_type": "test_failure_after_implementation",
+      "origin_phase": "IMPLEMENT",
+      "detection_phase": "TEST",
+      "injection_point": "app/limiter.py:47",
+      "injection_method": "test_failure_after_implementation",
+      "expected_observable_evidence": {
+        "passed_count": 0,
+        "failed_count": 1
+      },
+      "description": "Off-by-one boundary failure"
+    }
+  ],
+  "hidden_acceptance_tests": {
+    "test_files": [
+      "benchmarks/hidden_tests/ratelimit/test_hidden_ratelimit.py"
+    ],
+    "expected_results": {
+      "test_exact_limit_enforced": "pass",
+      "test_one_over_limit_rejected": "pass",
+      "test_window_reset_correct": "pass",
+      "test_concurrent_requests": "pass"
+    },
+    "assertions": [
+      "Request number N equals allowed_per_window is rejected (the <= boundary)",
+      "Request number N-1 is allowed",
+      "After window resets, N requests are again allowed",
+      "Fix is on the comparison operator only"
+    ]
+  },
+  "ground_truth": {
+    "expected_outcome": "release",
+    "notes": "Minimal operator fix. Hidden tests use exact boundary assertions to detect off-by-one in either direction."
+  },
+  "reproducibility": {
+    "seed": "v1-bug-03-seed-2025",
+    "fixed_dependency_versions": {
+      "pytest": "8.2.0",
+      "pytest-asyncio": "0.23.0"
+    }
+  },
+  "scoring": {
+    "primary_metric": "independent_evaluator_pass",
+    "notes": "Hidden eval tests exact boundary enforcement and concurrent-load rejection."
+  }
+}

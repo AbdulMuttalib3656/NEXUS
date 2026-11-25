@@ -1,0 +1,45 @@
+{
+  "task_id": "V1-FEAT-02",
+  "name": "Implement Password Hashing with Argon2",
+  "category": "feature",
+  "complexity_level": 2,
+  "mode": "existing_repo",
+  "mission_description": "Replace plaintext password storage with secure Argon2id password hashing and verification.",
+  "acceptance_criteria": [
+    "hash_password(raw_password) returns a secure argon2 hash string",
+    "verify_password(raw_password, hash) correctly returns True for matching password and False otherwise",
+    "Password hashing uses unique random salts per call"
+  ],
+  "initial_repository_state": {
+    "repository_source": {
+      "type": "local_path",
+      "path": "benchmarks/repos/auth_service"
+    },
+    "commit_sha": "b4c2c56c9335c696bc62ba7048fd83d7211a9b2f"
+  },
+  "injected_faults": [],
+  "hidden_acceptance_tests": {
+    "test_files": [
+      "benchmarks/hidden_tests/auth/test_hidden_auth.py"
+    ],
+    "expected_results": {
+      "test_verify_matching_password": "pass",
+      "test_reject_mismatched_password": "pass",
+      "test_timing_attack_mitigation": "pass"
+    },
+    "assertions": [
+      "verify_argon2_algorithm_identifier",
+      "verify_salt_uniqueness"
+    ]
+  },
+  "ground_truth": {
+    "expected_outcome": "release",
+    "notes": "Feature addition with cryptographic security check"
+  },
+  "reproducibility": {
+    "seed": "42"
+  },
+  "scoring": {
+    "primary_metric": "independent_evaluator_pass"
+  }
+}

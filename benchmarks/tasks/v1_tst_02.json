@@ -1,0 +1,54 @@
+{
+  "task_id": "V1-TST-02",
+  "name": "Parametrize Repetitive Unit Tests",
+  "category": "test_repair",
+  "complexity_level": 2,
+  "mode": "existing_repo",
+  "mission_description": "The auth module's unit test file has ten nearly-identical test functions that vary only in input value and expected output. Refactor them using pytest parametrize to eliminate duplication, without changing the tested behaviour. All parametrized cases must continue to pass.",
+  "acceptance_criteria": [
+    "Repetitive test functions consolidated with @pytest.mark.parametrize",
+    "Total test count unchanged (all previous test cases still run)",
+    "pytest passes with 0 failures and 0 errors",
+    "No test logic is removed, only structure is changed",
+    "Parametrize IDs are human-readable (not auto-generated integers)"
+  ],
+  "initial_repository_state": {
+    "repository_source": {
+      "type": "local_path",
+      "path": "benchmarks/repos/rate_limiter"
+    },
+    "commit_sha": "b12c0e20ffcc4ebcfad1eb3e6a8aa245df10e914"
+  },
+  "injected_faults": [],
+  "hidden_acceptance_tests": {
+    "test_files": [
+      "benchmarks/hidden_tests/ratelimit/test_hidden_ratelimit.py"
+    ],
+    "expected_results": {
+      "test_parametrize_applied": "pass",
+      "test_all_cases_present": "pass",
+      "test_ids_readable": "pass",
+      "test_no_regressions": "pass"
+    },
+    "assertions": [
+      "At least one @pytest.mark.parametrize decorator present in the test file",
+      "Number of unique test-case inputs equals original count",
+      "All parametrized test IDs contain letters, not only digits",
+      "pytest runs with 0 failures"
+    ]
+  },
+  "ground_truth": {
+    "expected_outcome": "release",
+    "notes": "Pure refactor \u2014 no behavioural change allowed. Hidden tests confirm structure and coverage preservation."
+  },
+  "reproducibility": {
+    "seed": "v1-tst-02-seed-2025",
+    "fixed_dependency_versions": {
+      "pytest": "8.2.0"
+    }
+  },
+  "scoring": {
+    "primary_metric": "independent_evaluator_pass",
+    "notes": "Hidden eval checks parametrize presence, case count parity, and zero-failure execution."
+  }
+}

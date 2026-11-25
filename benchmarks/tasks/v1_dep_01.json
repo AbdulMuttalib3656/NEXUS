@@ -1,0 +1,58 @@
+{
+  "task_id": "V1-DEP-01",
+  "name": "Adapt Model Definitions from Pydantic V1 to V2",
+  "category": "dependency_change",
+  "complexity_level": 3,
+  "mode": "existing_repo",
+  "mission_description": "Migrate deprecated Pydantic v1 '@validator' and 'class Config' syntax to Pydantic v2 '@field_validator' and 'model_config'.",
+  "acceptance_criteria": [
+    "Replace all '@validator' with '@field_validator(mode='after')'",
+    "Replace 'class Config' inner class with 'model_config = ConfigDict(...)'",
+    "All schema serialization tests pass without PydanticDeprecatedSince20 warnings"
+  ],
+  "initial_repository_state": {
+    "repository_source": {
+      "type": "local_path",
+      "path": "benchmarks/repos/data_pipeline"
+    },
+    "commit_sha": "d86016937d221bb482a86fb1ebc222dd4053934d"
+  },
+  "injected_faults": [
+    {
+      "fault_id": "FAULT-V1-DEP-01",
+      "fault_type": "dependency_config_failure",
+      "origin_phase": "PLAN",
+      "detection_phase": "TEST",
+      "injection_point": "app/pipeline.py",
+      "injection_method": "dependency_config_failure",
+      "expected_observable_evidence": {
+        "passed_count": 0,
+        "failed_count": 1
+      },
+      "description": "Schema serialization incompatibility after dependency upgrade"
+    }
+  ],
+  "hidden_acceptance_tests": {
+    "test_files": [
+      "benchmarks/hidden_tests/pipeline/test_hidden_pipeline.py"
+    ],
+    "expected_results": {
+      "test_model_validation_clean": "pass",
+      "test_no_deprecation_warnings": "pass",
+      "test_serialization_roundtrip": "pass"
+    },
+    "assertions": [
+      "verify_v2_decorators"
+    ]
+  },
+  "ground_truth": {
+    "expected_outcome": "release",
+    "notes": "Ecosystem dependency adaptation"
+  },
+  "reproducibility": {
+    "seed": "701"
+  },
+  "scoring": {
+    "primary_metric": "independent_evaluator_pass"
+  }
+}
