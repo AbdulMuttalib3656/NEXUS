@@ -31,7 +31,7 @@ around the opposite question: **how do you know it is right?**
 | **Tests** | **391** (369 unit and security, 22 Docker integration), all passing in CI |
 | **Coverage** | **78.8%** line coverage of `app/` |
 | **Codebase** | ~12k lines of application code, ~8k lines of tests |
-| **Benchmark** | **15/18 (83.3%)** passed hidden acceptance tests across 3 sample services, **0** false releases, **182.2 s** median time to release |
+| **Benchmark** | **15/18 (83.3%)** passed hidden acceptance tests across 3 sample services, **0** false releases, **182.2 s** median time to release ([results](benchmarks/results/nexus_benchmark.json)) |
 
 ## Architecture
 
@@ -128,7 +128,37 @@ python scripts/setup_benchmark_repos.py
 python scripts/run_nexus_benchmark.py     # needs GROQ_API_KEY; resumable
 ```
 
-Results are written to `benchmarks/results/`.
+Results are written to `benchmarks/results/` (published run: [benchmarks/results/nexus_benchmark.json](benchmarks/results/nexus_benchmark.json)).
+
+### Live benchmark results (`openai/gpt-oss-120b`)
+
+Executed with `python scripts/run_nexus_benchmark.py` against the 18 benchmark tasks and judged in isolated Docker containers (`python:3.11-slim`) by the Independent Evaluator (`--summary`: **15/18 passed (83.3%)**, **0 false releases**, **182.2 s median time to release**, **0 skipped for provider limits**).
+
+<details>
+<summary>Per-task breakdown (18/18 scored)</summary>
+
+| Task | Terminal State | Hidden Tests | Containerized | Duration |
+|---|---|---|---|---|
+| `V1-API-01` | `RELEASE` | 3/3 passed | Yes | 97.8 s |
+| `V1-BUG-01` | `RELEASE` | 2/2 passed | Yes | 245.7 s |
+| `V1-BUG-02` | `RELEASE` | 2/2 passed | Yes | 280.8 s |
+| `V1-BUG-03` | `RELEASE` | 2/2 passed | Yes | 350.2 s |
+| `V1-CFG-01` | `RELEASE` | 2/2 passed | Yes | 310.9 s |
+| `V1-CROSS-01` | `RELEASE` | 2/2 passed | Yes | 182.1 s |
+| `V1-CROSS-02` | `RELEASE` | 3/3 passed | Yes | 173.6 s |
+| `V1-DEP-01` | `RELEASE` | 2/2 passed | Yes | 41.0 s |
+| `V1-DEPFAIL-01` | `FAILED` | Failed (not released) | — | 295.3 s |
+| `V1-FEAT-01` | `RELEASE` | 3/3 passed | Yes | 443.8 s |
+| `V1-FEAT-02` | `RELEASE` | 3/3 passed | Yes | 177.7 s |
+| `V1-REGREC-01` | `FAILED` | Failed (not released) | — | 395.3 s |
+| `V1-REGREC-02` | `RELEASE` | 2/2 passed | Yes | 80.5 s |
+| `V1-RUNFAIL-01` | `RELEASE` | 2/2 passed | Yes | 153.2 s |
+| `V1-TST-01` | `RELEASE` | 2/2 passed | Yes | 182.2 s |
+| `V1-TST-02` | `RELEASE` | 2/2 passed | Yes | 369.7 s |
+| `V1-VAL-01` | `FAILED` | Failed (not released) | — | 470.0 s |
+| `V1-VAL-02` | `RELEASE` | 2/2 passed | Yes | 436.5 s |
+
+</details>
 
 ## Project layout
 
