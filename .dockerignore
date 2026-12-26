@@ -2,7 +2,7 @@
 .venv
 builds
 data
-demo
+demo/repositories
 artifacts
 benchmarks
 tests

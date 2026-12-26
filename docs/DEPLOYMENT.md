@@ -59,3 +59,11 @@ the https URL.
 
 Missions run for minutes and need to start Docker containers. Serverless
 platforms don't allow either, so use a VM or a container host with Docker access.
+
+## 5. Free container PaaS (Render, no Docker socket)
+
+If you want a quick $0 demo deployment without a credit card, `render.yaml`
+deploys the `Dockerfile` on Render's Free Web Service (`PORT` bound
+automatically, demo repos built into the image). Without `/var/run/docker.sock`,
+sandboxed Docker isolation is disabled (`container_used: false`) and tests run
+via local subprocess fallback inside the service container.

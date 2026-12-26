@@ -44,6 +44,8 @@ class DemoService:
             raise KeyError(f"Canonical repository '{repo_name}' not found in catalog")
 
         canonical_path = Path(repo_meta["path"])
+        if not canonical_path.exists() and repo_meta.get("relative_path"):
+            canonical_path = ROOT / repo_meta["relative_path"]
         base_commit = task["repository_base_commit"]
 
         # Ephemeral workspace directory
@@ -52,7 +54,13 @@ class DemoService:
         # Clone canonical repo into isolated workspace
         Repo.clone_from(str(canonical_path), str(workspace_dir))
         isolated_repo = Repo(str(workspace_dir))
-        isolated_repo.git.checkout(base_commit)
+        target_commit = base_commit
+        try:
+            isolated_repo.git.checkout(target_commit)
+        except Exception:
+            fallback_commit = repo_meta.get("canonical_base_commit")
+            if fallback_commit and fallback_commit != target_commit:
+                isolated_repo.git.checkout(fallback_commit)
 
         # Retrieve canonical task modifications
         impl = get_task_implementation(task_id)

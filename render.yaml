@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: nexus
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health/ready
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:///data/nexus.db
+      - key: LLM_MODEL
+        value: openai/gpt-oss-120b
+      - key: GROQ_API_KEY
+        sync: false
+      - key: NEXUS_API_KEY
+        generateValue: true
+      - key: NEXUS_CORS_ORIGINS
+        sync: false
