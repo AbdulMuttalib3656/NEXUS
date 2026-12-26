@@ -31,7 +31,7 @@ around the opposite question: **how do you know it is right?**
 | **Tests** | **391** (369 unit and security, 22 Docker integration), all passing in CI |
 | **Coverage** | **78.8%** line coverage of `app/` |
 | **Codebase** | ~12k lines of application code, ~8k lines of tests |
-| **Benchmark** | 18 engineering tasks across 3 sample services, each with hidden acceptance tests |
+| **Benchmark** | **15/18 (83.3%)** passed hidden acceptance tests across 3 sample services, **0** false releases, **182.2 s** median time to release |
 
 ## Architecture
 

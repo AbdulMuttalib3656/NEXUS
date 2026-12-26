@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from app.benchmark.loader import load_all_tasks  # noqa: E402
 from app.benchmark.runner import V1BenchmarkRunner  # noqa: E402
 from app.llm.groq import GroqProvider  # noqa: E402
+from app.models.failure import FailureCategory  # noqa: E402
 from app.tools import build_default_tool_registry  # noqa: E402
 
 OUT = Path("benchmarks/results/nexus_benchmark.json")
@@ -70,22 +71,38 @@ async def main() -> None:
             continue
         print(f"-> {task.task_id}", flush=True)
         t0 = time.time()
-        result = await runner.run_campaign(tasks=[task], campaign_name=f"nexus_{task.task_id}")
-        ev = _plain(result.evaluations[0]) if result.evaluations else {}
-        snap = result.mission_snapshots[0] if result.mission_snapshots else {}
-        state = str(snap.get("state") or snap.get("terminal_state") or "")
-        text = json.dumps(snap, default=str).lower()
+        mission, evaluation, failures = await runner.run_mission(
+            task, mission_id_prefix=f"nexus_{task.task_id}"
+        )
+        ev = _plain(evaluation)
+        state = mission.state.value
+        fail_text = json.dumps(
+            [_plain(f) for f in failures] + [_plain(e) for e in mission.events],
+            default=str,
+        ).lower()
+        is_provider_error = (
+            any(f.category is FailureCategory.PROVIDER for f in failures)
+            or ("rate limit" in fail_text and not ev.get("passed"))
+            or ("provider_infrastructure" in fail_text and not ev.get("passed"))
+        )
         data["tasks"][task.task_id] = {
             "terminal_state": state,
             "released": "release" in state.lower(),
             "passed": bool(ev.get("passed")),
             "duration_seconds": round(time.time() - t0, 1),
-            "provider_error": "provider" in text and "rate limit" in text and not ev.get("passed"),
+            "provider_error": is_provider_error,
             "evaluation": ev,
         }
         OUT.parent.mkdir(parents=True, exist_ok=True)
         OUT.write_text(json.dumps(data, indent=2, default=str), encoding="utf-8")
-        print(f"   {state} passed={data['tasks'][task.task_id]['passed']}", flush=True)
+        print(
+            f"   {state} passed={data['tasks'][task.task_id]['passed']}"
+            + (" (provider_error)" if is_provider_error else ""),
+            flush=True,
+        )
+        if is_provider_error and ("tokens per day" in fail_text or "tpd" in fail_text):
+            print("Groq daily token limit (TPD) reached; stopping so run can resume later.", flush=True)
+            break
 
     print(json.dumps(summary(data), indent=2))
 
