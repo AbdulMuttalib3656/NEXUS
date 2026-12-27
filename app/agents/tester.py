@@ -195,10 +195,20 @@ class TesterAgent(AgentBase):
                 import asyncio
                 import sys
 
+                from app.execution.container import _FORBIDDEN_ENV_KEYS
+
+                forbidden_lower = {k.lower() for k in _FORBIDDEN_ENV_KEYS} | {"github_token"}
+                safe_env = {
+                    k: v
+                    for k, v in os.environ.items()
+                    if k.lower() not in forbidden_lower
+                    and not k.lower().endswith(("_api_key", "_secret", "_token"))
+                }
                 cmd = [sys.executable, "-m", "pytest"] + discovered_tests + ["-v", "--tb=short"]
                 proc = await asyncio.create_subprocess_exec(
                     *cmd,
                     cwd=workspace,
+                    env=safe_env,
                     stdout=asyncio.subprocess.PIPE,
                     stderr=asyncio.subprocess.PIPE,
                 )
