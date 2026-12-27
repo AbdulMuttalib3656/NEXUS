@@ -8,6 +8,8 @@ Docker sandbox, and it ships only after hidden acceptance tests pass.
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-3776ab)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+**Live demo:** https://nexus-v2qc.onrender.com/ *(hosted on Render Free; may take ~50 s to wake from idle)*
+
 ![NEXUS overview](docs/screenshots/overview.png)
 
 ## Why
