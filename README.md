@@ -134,9 +134,6 @@ Results are written to `benchmarks/results/` (published run: [benchmarks/results
 
 Executed with `python scripts/run_nexus_benchmark.py` against the 18 benchmark tasks and judged in isolated Docker containers (`python:3.11-slim`) by the Independent Evaluator (`--summary`: **15/18 passed (83.3%)**, **0 false releases**, **182.2 s median time to release**, **0 skipped for provider limits**).
 
-<details>
-<summary>Per-task breakdown (18/18 scored)</summary>
-
 | Task | Terminal State | Hidden Tests | Containerized | Duration |
 |---|---|---|---|---|
 | `V1-API-01` | `RELEASE` | 3/3 passed | Yes | 97.8 s |
@@ -157,8 +154,6 @@ Executed with `python scripts/run_nexus_benchmark.py` against the 18 benchmark t
 | `V1-TST-02` | `RELEASE` | 2/2 passed | Yes | 369.7 s |
 | `V1-VAL-01` | `FAILED` | Failed (not released) | — | 470.0 s |
 | `V1-VAL-02` | `RELEASE` | 2/2 passed | Yes | 436.5 s |
-
-</details>
 
 ## Project layout
 
